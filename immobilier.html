@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Horizon Immobilier — Agence Immobilière à Nice</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --dark: #09090b;
+            --dark2: #111113;
+            --dark3: #18181b;
+            --gold: #c9a84c;
+            --gold2: #b8943e;
+            --gold-light: #e4c878;
+            --text: #fafafa;
+            --text-dim: rgba(250,250,250,0.6);
+            --text-muted: rgba(250,250,250,0.3);
+            --border: rgba(201,168,76,0.15);
+            --border2: rgba(255,255,255,0.06);
+        }
+
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Inter', sans-serif; background: var(--dark); color: var(--text); overflow-x: hidden; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 32px; }
+
+        .demo-bar {
+            background: rgba(79,121,249,0.08); border-bottom: 1px solid rgba(79,121,249,0.2);
+            padding: 8px 32px; display: flex; align-items: center; justify-content: space-between;
+            font-size: 12px; color: #4f79f9;
+        }
+        .demo-bar a { color: #4f79f9; text-decoration: none; font-weight: 600; }
+
+        /* NAV */
+        nav {
+            background: rgba(9,9,11,0.96); backdrop-filter: blur(16px);
+            border-bottom: 1px solid var(--border2);
+            position: sticky; top: 0; z-index: 100;
+        }
+        nav .inner {
+            max-width: 1200px; margin: 0 auto; padding: 0 32px;
+            display: flex; align-items: center; justify-content: space-between; height: 68px;
+        }
+        .nav-logo {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 22px; font-weight: 700; color: var(--text); text-decoration: none;
+            display: flex; align-items: center; gap: 10px;
+        }
+        .nav-logo span { color: var(--gold); }
+        .nav-links { display: flex; gap: 32px; list-style: none; }
+        .nav-links a { text-decoration: none; color: var(--text-dim); font-size: 13px; font-weight: 400; letter-spacing: 0.04em; transition: color 0.2s; }
+        .nav-links a:hover { color: var(--gold); }
+        .nav-cta {
+            border: 1px solid var(--gold); color: var(--gold);
+            text-decoration: none; padding: 9px 22px;
+            font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
+            transition: all 0.2s;
+        }
+        .nav-cta:hover { background: var(--gold); color: var(--dark); }
+
+        /* HERO */
+        .hero {
+            min-height: 92vh; position: relative; overflow: hidden;
+            display: flex; flex-direction: column; justify-content: flex-end;
+            padding-bottom: 80px;
+        }
+        .hero-bg {
+            position: absolute; inset: 0;
+            background: linear-gradient(160deg, #1a1008 0%, #0a0a0d 50%, #080d1a 100%);
+        }
+        .hero-overlay {
+            position: absolute; inset: 0;
+            background: radial-gradient(ellipse 80% 60% at 50% 20%, rgba(201,168,76,0.07) 0%, transparent 70%);
+        }
+        .hero-pattern {
+            position: absolute; inset: 0;
+            background-image: repeating-linear-gradient(0deg, transparent, transparent 80px, rgba(201,168,76,0.03) 80px, rgba(201,168,76,0.03) 81px),
+                              repeating-linear-gradient(90deg, transparent, transparent 80px, rgba(201,168,76,0.03) 80px, rgba(201,168,76,0.03) 81px);
+        }
+        .hero .container { position: relative; z-index: 1; }
+        .hero-tag {
+            font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase;
+            color: var(--gold); margin-bottom: 24px; display: block;
+        }
+        .hero h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(48px, 7vw, 90px); font-weight: 300;
+            line-height: 1.06; margin-bottom: 24px; color: var(--text);
+        }
+        .hero h1 em { font-style: italic; color: var(--gold-light); }
+        .hero-sub { font-size: 16px; color: var(--text-dim); max-width: 480px; line-height: 1.75; margin-bottom: 48px; }
+        .hero-search {
+            background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.1);
+            padding: 6px; display: flex; gap: 0; flex-wrap: wrap;
+            max-width: 740px;
+        }
+        .hs-select {
+            flex: 1; min-width: 150px; background: transparent;
+            border: none; border-right: 1px solid rgba(255,255,255,0.08);
+            padding: 14px 18px; color: var(--text-dim);
+            font-size: 13px; font-family: inherit; outline: none; cursor: pointer;
+        }
+        .hs-select option { background: var(--dark2); }
+        .hs-btn {
+            background: var(--gold); color: var(--dark);
+            border: none; padding: 14px 28px;
+            font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
+            cursor: pointer; transition: background 0.2s; font-family: inherit; white-space: nowrap;
+        }
+        .hs-btn:hover { background: var(--gold-light); }
+        .hero-bottom-bar {
+            display: flex; gap: 48px; margin-top: 48px; padding-top: 40px;
+            border-top: 1px solid var(--border2);
+        }
+        .hb-stat { display: flex; flex-direction: column; gap: 4px; }
+        .hb-stat strong {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 38px; font-weight: 600; color: var(--gold); line-height: 1;
+        }
+        .hb-stat span { font-size: 13px; color: var(--text-muted); }
+
+        /* SHARED */
+        section { padding: 96px 0; }
+        .s-tag { font-size: 10px; letter-spacing: 0.28em; text-transform: uppercase; color: var(--gold); margin-bottom: 14px; display: block; }
+        .s-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(32px, 5vw, 56px); font-weight: 300; line-height: 1.1;
+            margin-bottom: 14px;
+        }
+        .s-title em { font-style: italic; color: var(--gold-light); }
+        .s-desc { font-size: 15px; color: var(--text-dim); line-height: 1.75; }
+
+        /* BIENS */
+        #biens { background: var(--dark2); border-top: 1px solid var(--border2); }
+        .biens-header { display: flex; align-items: flex-end; justify-content: space-between; margin-bottom: 48px; }
+        .voir-tout { font-size: 13px; color: var(--gold); text-decoration: none; letter-spacing: 0.06em; border-bottom: 1px solid rgba(201,168,76,0.3); padding-bottom: 2px; transition: border-color 0.2s; }
+        .voir-tout:hover { border-color: var(--gold); }
+        .biens-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+        .bien-card {
+            background: var(--dark3); border: 1px solid var(--border2);
+            overflow: hidden; transition: all 0.3s;
+        }
+        .bien-card:hover { border-color: var(--border); transform: translateY(-3px); }
+        .bien-photo {
+            height: 220px; position: relative; overflow: hidden;
+            display: flex; align-items: center; justify-content: center; font-size: 48px;
+        }
+        .bien-card:nth-child(1) .bien-photo { background: linear-gradient(135deg, #1a2a1a, #2a3a1a); }
+        .bien-card:nth-child(2) .bien-photo { background: linear-gradient(135deg, #1a1a2a, #2a1a3a); }
+        .bien-card:nth-child(3) .bien-photo { background: linear-gradient(135deg, #2a1a1a, #3a2a1a); }
+        .bien-badge {
+            position: absolute; top: 14px; left: 14px;
+            background: var(--gold); color: var(--dark);
+            padding: 4px 12px; font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+        }
+        .bien-info { padding: 22px; }
+        .bien-price {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 28px; font-weight: 600; color: var(--gold);
+            margin-bottom: 6px;
+        }
+        .bien-title { font-size: 15px; font-weight: 600; margin-bottom: 6px; }
+        .bien-loc { font-size: 12px; color: var(--text-muted); margin-bottom: 16px; display: flex; align-items: center; gap: 4px; }
+        .bien-features { display: flex; gap: 18px; font-size: 12px; color: var(--text-dim); padding-top: 16px; border-top: 1px solid var(--border2); }
+        .bien-feat { display: flex; align-items: center; gap: 5px; }
+
+        /* SERVICES */
+        #services { background: var(--dark); }
+        .services-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--border); margin-top: 56px; }
+        .service-panel {
+            background: var(--dark); padding: 36px 28px;
+            transition: background 0.3s;
+        }
+        .service-panel:hover { background: var(--dark2); }
+        .sp-ico { font-size: 32px; margin-bottom: 20px; }
+        .sp-title { font-family: 'Cormorant Garamond', serif; font-size: 22px; font-weight: 600; margin-bottom: 12px; }
+        .sp-desc { font-size: 13px; color: var(--text-dim); line-height: 1.7; }
+
+        /* EQUIPE */
+        #equipe { background: var(--dark2); border-top: 1px solid var(--border2); border-bottom: 1px solid var(--border2); }
+        .equipe-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-top: 48px; }
+        .agent-card { text-align: center; }
+        .agent-photo {
+            width: 120px; height: 120px; border-radius: 50%;
+            margin: 0 auto 16px;
+            display: flex; align-items: center; justify-content: center; font-size: 48px;
+            border: 1px solid var(--border);
+        }
+        .agent-card:nth-child(1) .agent-photo { background: linear-gradient(135deg, #1a2010, #2a3018); }
+        .agent-card:nth-child(2) .agent-photo { background: linear-gradient(135deg, #10182a, #182030); }
+        .agent-card:nth-child(3) .agent-photo { background: linear-gradient(135deg, #2a1010, #3a2018); }
+        .agent-card:nth-child(4) .agent-photo { background: linear-gradient(135deg, #1a1028, #281838); }
+        .agent-name { font-family: 'Cormorant Garamond', serif; font-size: 19px; font-weight: 600; margin-bottom: 4px; }
+        .agent-role { font-size: 11px; color: var(--gold); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 10px; }
+        .agent-bio { font-size: 12px; color: var(--text-muted); line-height: 1.65; }
+
+        /* TEMOIGNAGES */
+        #avis { background: var(--dark); }
+        .avis-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 48px; }
+        .avis-card { background: var(--dark2); border: 1px solid var(--border); padding: 26px; }
+        .a-quote { font-family: 'Cormorant Garamond', serif; font-size: 52px; color: var(--gold); line-height: 0.5; margin-bottom: 16px; opacity: 0.6; }
+        .a-text { font-size: 14px; color: var(--text-dim); line-height: 1.75; margin-bottom: 20px; font-style: italic; }
+        .a-author { display: flex; align-items: center; gap: 12px; }
+        .a-avatar { width: 40px; height: 40px; border-radius: 50%; background: var(--gold); display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; color: var(--dark); flex-shrink: 0; }
+        .a-name { font-size: 14px; font-weight: 600; }
+        .a-detail { font-size: 11px; color: var(--text-muted); }
+
+        /* ESTIMATION */
+        #estimation { background: var(--dark2); border-top: 1px solid var(--border2); }
+        .estimation-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; margin-top: 48px; align-items: start; }
+        .estimation-info { }
+        .e-list { display: flex; flex-direction: column; gap: 0; margin-top: 32px; }
+        .e-item { display: flex; align-items: flex-start; gap: 16px; padding: 20px 0; border-bottom: 1px solid var(--border2); }
+        .e-num { font-family: 'Cormorant Garamond', serif; font-size: 32px; color: var(--gold); line-height: 1; flex-shrink: 0; width: 36px; }
+        .e-item h4 { font-size: 14px; font-weight: 700; margin-bottom: 5px; }
+        .e-item p { font-size: 13px; color: var(--text-dim); line-height: 1.6; }
+        .estimation-form { background: var(--dark3); border: 1px solid var(--border); padding: 36px 32px; }
+        .ef-title { font-family: 'Cormorant Garamond', serif; font-size: 26px; margin-bottom: 24px; }
+        .ef { display: flex; flex-direction: column; gap: 14px; }
+        .ef-group { display: flex; flex-direction: column; gap: 5px; }
+        .ef-group label { font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold); }
+        .ef-group input, .ef-group select, .ef-group textarea {
+            background: rgba(255,255,255,0.04); border: 1px solid var(--border);
+            padding: 12px 14px; color: var(--text); font-size: 14px; font-family: inherit;
+            outline: none; transition: border-color 0.2s;
+        }
+        .ef-group input:focus, .ef-group select:focus { border-color: var(--gold); }
+        .ef-group select option { background: var(--dark2); }
+        .ef-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+        .ef-submit {
+            background: var(--gold); color: var(--dark); border: none;
+            padding: 14px; font-size: 12px; font-weight: 700;
+            letter-spacing: 0.12em; text-transform: uppercase;
+            cursor: pointer; transition: background 0.2s; font-family: inherit;
+        }
+        .ef-submit:hover { background: var(--gold-light); }
+
+        /* FOOTER */
+        footer { background: var(--dark); border-top: 1px solid var(--border); padding: 56px 0 32px; }
+        .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 48px; margin-bottom: 48px; }
+        .footer-logo { font-family: 'Cormorant Garamond', serif; font-size: 26px; font-weight: 600; color: var(--gold); margin-bottom: 14px; }
+        .footer-tagline { font-size: 13px; color: var(--text-muted); line-height: 1.75; }
+        .f-col-title { font-size: 10px; letter-spacing: 0.25em; text-transform: uppercase; color: rgba(255,255,255,0.25); margin-bottom: 18px; }
+        .f-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+        .f-col a { font-size: 13px; color: var(--text-muted); text-decoration: none; transition: color 0.2s; }
+        .f-col a:hover { color: var(--gold); }
+        .footer-bottom { border-top: 1px solid var(--border2); padding-top: 28px; display: flex; justify-content: space-between; font-size: 12px; color: var(--text-muted); }
+
+        @media (max-width: 1100px) {
+            .footer-grid { grid-template-columns: 1fr 1fr; }
+        }
+        @media (max-width: 900px) {
+            .biens-grid, .equipe-grid, .avis-grid, .services-grid { grid-template-columns: 1fr 1fr; }
+            .estimation-inner { grid-template-columns: 1fr; gap: 40px; }
+            .nav-links, .nav-cta { display: none; }
+            .hero-bottom-bar { gap: 28px; }
+        }
+        @media (max-width: 600px) {
+            .biens-grid, .avis-grid, .equipe-grid { grid-template-columns: 1fr; }
+            .services-grid { grid-template-columns: 1fr; }
+            .hero h1 { font-size: 44px; }
+            .ef-row { grid-template-columns: 1fr; }
+            .footer-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="demo-bar">
+    <span>✦ Site exemple — Secteur Immobilier</span>
+    <a href="index.html">← Retour au portfolio</a>
+</div>
+
+<nav>
+    <div class="inner">
+        <a href="#" class="nav-logo">Horizon <span>Immobilier</span></a>
+        <ul class="nav-links">
+            <li><a href="#biens">Annonces</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#equipe">Équipe</a></li>
+            <li><a href="#avis">Références</a></li>
+            <li><a href="#estimation">Estimation</a></li>
+        </ul>
+        <a href="#estimation" class="nav-cta">Estimer mon bien</a>
+    </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-pattern"></div>
+    <div class="container">
+        <span class="hero-tag">Agence immobilière de prestige · Nice & Côte d'Azur</span>
+        <h1>L'immobilier<br><em>d'exception</em><br>sur la Côte d'Azur</h1>
+        <p class="hero-sub">Depuis 2009, Horizon Immobilier accompagne acheteurs, vendeurs et investisseurs sur les marchés les plus sélectifs de la Côte d'Azur.</p>
+        <div class="hero-search">
+            <select class="hs-select">
+                <option>Acheter</option>
+                <option>Louer</option>
+                <option>Estimer</option>
+            </select>
+            <select class="hs-select">
+                <option>Type de bien</option>
+                <option>Appartement</option>
+                <option>Villa</option>
+                <option>Maison</option>
+                <option>Terrain</option>
+            </select>
+            <select class="hs-select">
+                <option>Localisation</option>
+                <option>Nice Centre</option>
+                <option>Nice Collines</option>
+                <option>Antibes</option>
+                <option>Cannes</option>
+                <option>Monaco</option>
+                <option>Villefranche</option>
+            </select>
+            <button class="hs-btn">Rechercher</button>
+        </div>
+        <div class="hero-bottom-bar">
+            <div class="hb-stat"><strong>350+</strong><span>Biens en portefeuille</span></div>
+            <div class="hb-stat"><strong>15</strong><span>Ans d'expertise</span></div>
+            <div class="hb-stat"><strong>98%</strong><span>Taux de satisfaction</span></div>
+            <div class="hb-stat"><strong>8</strong><span>Agents spécialisés</span></div>
+        </div>
+    </div>
+</section>
+
+<!-- BIENS -->
+<section id="biens">
+    <div class="container">
+        <div class="biens-header">
+            <div>
+                <span class="s-tag">Sélection du moment</span>
+                <h2 class="s-title">Biens d'exception<br><em>en exclusivité</em></h2>
+            </div>
+            <a href="#" class="voir-tout">Voir toutes les annonces →</a>
+        </div>
+        <div class="biens-grid">
+            <div class="bien-card">
+                <div class="bien-photo">
+                    🌊
+                    <div class="bien-badge">Exclusivité</div>
+                </div>
+                <div class="bien-info">
+                    <div class="bien-price">1 850 000 €</div>
+                    <div class="bien-title">Villa avec vue mer panoramique</div>
+                    <div class="bien-loc">📍 Nice Collines · Mont Boron</div>
+                    <div class="bien-features">
+                        <div class="bien-feat">🛏️ 5 ch</div>
+                        <div class="bien-feat">🛁 3 sdb</div>
+                        <div class="bien-feat">📐 280 m²</div>
+                        <div class="bien-feat">🌿 1 200 m² terrain</div>
+                    </div>
+                </div>
+            </div>
+            <div class="bien-card">
+                <div class="bien-photo">
+                    🏢
+                    <div class="bien-badge">Nouveau</div>
+                </div>
+                <div class="bien-info">
+                    <div class="bien-price">545 000 €</div>
+                    <div class="bien-title">Penthouse avec terrasse privative</div>
+                    <div class="bien-loc">📍 Nice Centre · Carré d'Or</div>
+                    <div class="bien-features">
+                        <div class="bien-feat">🛏️ 3 ch</div>
+                        <div class="bien-feat">🛁 2 sdb</div>
+                        <div class="bien-feat">📐 130 m²</div>
+                        <div class="bien-feat">☀️ 60 m² terrasse</div>
+                    </div>
+                </div>
+            </div>
+            <div class="bien-card">
+                <div class="bien-photo">
+                    🌴
+                    <div class="bien-badge">Coup de cœur</div>
+                </div>
+                <div class="bien-info">
+                    <div class="bien-price">3 200 000 €</div>
+                    <div class="bien-title">Propriété provençale avec piscine</div>
+                    <div class="bien-loc">📍 Antibes · Cap d'Antibes</div>
+                    <div class="bien-features">
+                        <div class="bien-feat">🛏️ 7 ch</div>
+                        <div class="bien-feat">🛁 5 sdb</div>
+                        <div class="bien-feat">📐 450 m²</div>
+                        <div class="bien-feat">🏊 Piscine</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+    <div class="container">
+        <span class="s-tag">Notre expertise</span>
+        <h2 class="s-title">Un accompagnement<br><em>complet</em></h2>
+        <div class="services-grid">
+            <div class="service-panel">
+                <div class="sp-ico">🏠</div>
+                <div class="sp-title">Vente</div>
+                <p class="sp-desc">Estimation précise, mise en valeur du bien, diffusion multicanal et négociation pour vous obtenir le meilleur prix.</p>
+            </div>
+            <div class="service-panel">
+                <div class="sp-ico">🔍</div>
+                <div class="sp-title">Achat</div>
+                <p class="sp-desc">Sélection sur mesure, visites, négociation, accompagnement chez le notaire. Votre intérêt est notre priorité absolue.</p>
+            </div>
+            <div class="service-panel">
+                <div class="sp-ico">📈</div>
+                <div class="sp-title">Investissement</div>
+                <p class="sp-desc">Analyse de rendement locatif, dispositifs fiscaux (Pinel, LMNP), gestion locative et suivi de votre patrimoine.</p>
+            </div>
+            <div class="service-panel">
+                <div class="sp-ico">🛡️</div>
+                <div class="sp-title">Gestion locative</div>
+                <p class="sp-desc">Mise en location, sélection des locataires, état des lieux, quittances et gestion des sinistres. Tout est pris en charge.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- EQUIPE -->
+<section id="equipe">
+    <div class="container">
+        <span class="s-tag">Notre équipe</span>
+        <h2 class="s-title">Des experts qui<br><em>connaissent le terrain</em></h2>
+        <div class="equipe-grid">
+            <div class="agent-card">
+                <div class="agent-photo">👨‍💼</div>
+                <div class="agent-name">Stéphane Lemaître</div>
+                <div class="agent-role">Directeur</div>
+                <p class="agent-bio">15 ans d'expérience sur le marché niçois. Spécialiste des biens d'exception et de la gestion de patrimoine.</p>
+            </div>
+            <div class="agent-card">
+                <div class="agent-photo">👩‍💼</div>
+                <div class="agent-name">Isabelle Caron</div>
+                <div class="agent-role">Responsable ventes</div>
+                <p class="agent-bio">Experte des secteurs Mont Boron et Cimiez. 200+ transactions réalisées sur 10 ans de carrière.</p>
+            </div>
+            <div class="agent-card">
+                <div class="agent-photo">🧑‍💼</div>
+                <div class="agent-name">Marc Besson</div>
+                <div class="agent-role">Agent locations</div>
+                <p class="agent-bio">Spécialiste de la location longue durée et saisonnière. Réseau d'investisseurs locaux et internationaux.</p>
+            </div>
+            <div class="agent-card">
+                <div class="agent-photo">👩‍💼</div>
+                <div class="agent-name">Nadia Ferreira</div>
+                <div class="agent-role">Conseillère prestige</div>
+                <p class="agent-bio">Interlocutrice dédiée pour les biens de prestige +1M€. Maîtrise du français, anglais et espagnol.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- AVIS -->
+<section id="avis">
+    <div class="container">
+        <span class="s-tag">Références clients</span>
+        <h2 class="s-title">Ils nous ont fait<br><em>confiance</em></h2>
+        <div class="avis-grid">
+            <div class="avis-card">
+                <div class="a-quote">"</div>
+                <p class="a-text">Horizon Immobilier a vendu notre appartement en 3 semaines, au prix demandé. Stéphane a su parfaitement valoriser notre bien et gérer les visites avec efficacité. Un service vraiment premium.</p>
+                <div class="a-author">
+                    <div class="a-avatar">FD</div>
+                    <div>
+                        <div class="a-name">François & Delphine R.</div>
+                        <div class="a-detail">Vente appartement · Carré d'Or · Nice</div>
+                    </div>
+                </div>
+            </div>
+            <div class="avis-card">
+                <div class="a-quote">"</div>
+                <p class="a-text">Nous cherchions une villa sur la Côte d'Azur depuis deux ans sans succès. En moins de 4 mois avec Horizon, nous avons trouvé le bien de nos rêves à Antibes, dans notre budget. Accompagnement exemplaire.</p>
+                <div class="a-author">
+                    <div class="a-avatar">MH</div>
+                    <div>
+                        <div class="a-name">Michael & Helen C.</div>
+                        <div class="a-detail">Achat villa · Antibes</div>
+                    </div>
+                </div>
+            </div>
+            <div class="avis-card">
+                <div class="a-quote">"</div>
+                <p class="a-text">La gestion locative de mon studio en centre-ville est parfaitement assurée. Je n'ai jamais eu de vacance locative depuis 3 ans. Les comptes-rendus sont clairs et les interventions rapides.</p>
+                <div class="a-author">
+                    <div class="a-avatar">VB</div>
+                    <div>
+                        <div class="a-name">Vincent B.</div>
+                        <div class="a-detail">Gestion locative · Nice Centre</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ESTIMATION -->
+<section id="estimation">
+    <div class="container">
+        <div class="estimation-inner">
+            <div class="estimation-info">
+                <span class="s-tag">Estimation gratuite</span>
+                <h2 class="s-title">Quelle est la valeur<br>de votre bien <em>aujourd'hui</em> ?</h2>
+                <p class="s-desc">Obtenez une estimation précise et gratuite de votre bien immobilier, réalisée par nos experts en moins de 48 heures.</p>
+                <div class="e-list">
+                    <div class="e-item">
+                        <div class="e-num">1</div>
+                        <div>
+                            <h4>Remplissez le formulaire</h4>
+                            <p>Indiquez les caractéristiques de votre bien et vos coordonnées. Cela prend moins de 2 minutes.</p>
+                        </div>
+                    </div>
+                    <div class="e-item">
+                        <div class="e-num">2</div>
+                        <div>
+                            <h4>Visite de l'expert</h4>
+                            <p>Un de nos agents se déplace pour évaluer précisément votre bien. Visite gratuite et sans engagement.</p>
+                        </div>
+                    </div>
+                    <div class="e-item">
+                        <div class="e-num">3</div>
+                        <div>
+                            <h4>Rapport d'estimation détaillé</h4>
+                            <p>Vous recevez un rapport complet avec analyse du marché local et positionnement de votre bien.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="estimation-form">
+                <div class="ef-title">Estimer mon bien</div>
+                <form class="ef" id="estForm">
+                    <div class="ef-group">
+                        <label>Type de bien</label>
+                        <select>
+                            <option>Appartement</option>
+                            <option>Maison / Villa</option>
+                            <option>Terrain</option>
+                            <option>Local commercial</option>
+                        </select>
+                    </div>
+                    <div class="ef-row">
+                        <div class="ef-group">
+                            <label>Surface (m²)</label>
+                            <input type="number" placeholder="Ex : 85">
+                        </div>
+                        <div class="ef-group">
+                            <label>Nombre de pièces</label>
+                            <select>
+                                <option>1 pièce</option>
+                                <option>2 pièces</option>
+                                <option>3 pièces</option>
+                                <option>4 pièces</option>
+                                <option>5 pièces et +</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="ef-group">
+                        <label>Adresse du bien</label>
+                        <input type="text" placeholder="Rue, ville…">
+                    </div>
+                    <div class="ef-row">
+                        <div class="ef-group">
+                            <label>Votre nom</label>
+                            <input type="text" placeholder="Dupont">
+                        </div>
+                        <div class="ef-group">
+                            <label>Téléphone</label>
+                            <input type="tel" placeholder="06 XX XX XX XX">
+                        </div>
+                    </div>
+                    <div class="ef-group">
+                        <label>Email</label>
+                        <input type="email" placeholder="votre@email.fr">
+                    </div>
+                    <button type="submit" class="ef-submit">Demander mon estimation gratuite</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <div class="container">
+        <div class="footer-grid">
+            <div>
+                <div class="footer-logo">Horizon Immobilier</div>
+                <p class="footer-tagline">Agence immobilière de prestige à Nice depuis 2009.<br>Vente, achat, location et gestion sur toute la Côte d'Azur.</p>
+            </div>
+            <div class="f-col">
+                <div class="f-col-title">Annonces</div>
+                <ul>
+                    <li><a href="#">Appartements</a></li>
+                    <li><a href="#">Villas & Maisons</a></li>
+                    <li><a href="#">Terrains</a></li>
+                    <li><a href="#">Commerces</a></li>
+                </ul>
+            </div>
+            <div class="f-col">
+                <div class="f-col-title">Services</div>
+                <ul>
+                    <li><a href="#">Estimation gratuite</a></li>
+                    <li><a href="#">Gestion locative</a></li>
+                    <li><a href="#">Investissement</a></li>
+                    <li><a href="#">Défiscalisation</a></li>
+                </ul>
+            </div>
+            <div class="f-col">
+                <div class="f-col-title">Contact</div>
+                <ul>
+                    <li><a href="#">12 promenade des Anglais</a></li>
+                    <li><a href="#">06000 Nice</a></li>
+                    <li><a href="#">04 93 XX XX XX</a></li>
+                    <li><a href="#">Mentions légales</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span>© 2024 Horizon Immobilier — Carte professionnelle T n° XXXXX délivrée par la CCI de Nice</span>
+            <span>Site réalisé par WebVitrine</span>
+        </div>
+    </div>
+</footer>
+
+<script>
+    document.getElementById('estForm').addEventListener('submit', e => {
+        e.preventDefault();
+        const btn = e.target.querySelector('.ef-submit');
+        btn.textContent = '✓ Demande envoyée — notre agent vous contacte sous 24 h';
+        btn.style.background = '#5a7a2e';
+        btn.disabled = true;
+    });
+</script>
+</body>
+</html>

@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cabinet Dentaire Dr. Moreau — Nantes</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --teal: #0d9488;
+            --teal2: #0f766e;
+            --teal-light: #ccfbf1;
+            --dark: #0f1f2e;
+            --text: #1e293b;
+            --text-dim: #64748b;
+            --text-muted: #94a3b8;
+            --bg: #f8fafb;
+            --bg2: #f0f7f6;
+            --white: #ffffff;
+            --border: #e2e8f0;
+        }
+
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text); overflow-x: hidden; }
+        .container { max-width: 1140px; margin: 0 auto; padding: 0 28px; }
+
+        .demo-bar {
+            background: rgba(79,121,249,0.08); border-bottom: 1px solid rgba(79,121,249,0.2);
+            padding: 8px 28px; display: flex; align-items: center; justify-content: space-between;
+            font-size: 12px; color: #4f79f9;
+        }
+        .demo-bar a { color: #4f79f9; text-decoration: none; font-weight: 600; }
+
+        /* NAV */
+        nav {
+            background: var(--white); border-bottom: 1px solid var(--border);
+            position: sticky; top: 0; z-index: 100;
+            box-shadow: 0 1px 8px rgba(0,0,0,0.06);
+        }
+        nav .inner {
+            max-width: 1140px; margin: 0 auto; padding: 0 28px;
+            display: flex; align-items: center; justify-content: space-between; height: 70px;
+        }
+        .nav-logo { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+        .nav-logo-mark {
+            width: 40px; height: 40px; background: var(--teal);
+            border-radius: 50%; display: flex; align-items: center;
+            justify-content: center; font-size: 20px;
+        }
+        .nav-logo-text .name { font-size: 15px; font-weight: 700; color: var(--dark); }
+        .nav-logo-text .sub { font-size: 11px; color: var(--text-muted); }
+        .nav-links { display: flex; gap: 28px; list-style: none; }
+        .nav-links a { text-decoration: none; color: var(--text-dim); font-size: 13px; font-weight: 500; transition: color 0.2s; }
+        .nav-links a:hover { color: var(--teal); }
+        .nav-rdv {
+            background: var(--teal); color: white; text-decoration: none;
+            padding: 10px 20px; border-radius: 7px; font-size: 13px; font-weight: 700;
+            transition: background 0.2s;
+        }
+        .nav-rdv:hover { background: var(--teal2); }
+
+        /* HERO */
+        .hero {
+            background: linear-gradient(135deg, var(--dark) 0%, #0d2940 100%);
+            padding: 80px 0 90px; position: relative; overflow: hidden;
+        }
+        .hero::before {
+            content: ''; position: absolute; top: 0; right: 0;
+            width: 45%; height: 100%;
+            background: linear-gradient(135deg, rgba(13,148,136,0.2) 0%, rgba(13,148,136,0.05) 100%);
+            clip-path: polygon(15% 0, 100% 0, 100% 100%, 0% 100%);
+        }
+        .hero .container { position: relative; z-index: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+        .hero-badge {
+            display: inline-flex; align-items: center; gap: 7px;
+            background: rgba(13,148,136,0.2); border: 1px solid rgba(13,148,136,0.4);
+            color: #5eead4; padding: 5px 14px; border-radius: 100px;
+            font-size: 12px; font-weight: 500; margin-bottom: 20px;
+        }
+        .hero h1 { font-size: clamp(32px, 4vw, 50px); font-weight: 800; color: white; line-height: 1.15; margin-bottom: 16px; }
+        .hero h1 span { color: #2dd4bf; }
+        .hero-desc { font-size: 15px; color: rgba(255,255,255,0.65); line-height: 1.75; margin-bottom: 32px; }
+        .hero-btns { display: flex; gap: 12px; flex-wrap: wrap; }
+        .btn-teal {
+            display: inline-flex; align-items: center; gap: 8px;
+            background: var(--teal); color: white;
+            text-decoration: none; padding: 13px 26px; border-radius: 7px;
+            font-size: 14px; font-weight: 700; transition: background 0.2s;
+        }
+        .btn-teal:hover { background: var(--teal2); }
+        .btn-ghost-white {
+            display: inline-flex; align-items: center; gap: 8px;
+            border: 1.5px solid rgba(255,255,255,0.25); color: rgba(255,255,255,0.85);
+            text-decoration: none; padding: 12px 24px; border-radius: 7px;
+            font-size: 14px; font-weight: 600; transition: all 0.2s;
+        }
+        .btn-ghost-white:hover { border-color: rgba(255,255,255,0.5); background: rgba(255,255,255,0.07); }
+        .hero-card-box {
+            background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.12);
+            border-radius: 14px; padding: 28px; display: flex; flex-direction: column; gap: 16px;
+        }
+        .hero-card-box-title { font-size: 13px; font-weight: 700; color: rgba(255,255,255,0.5); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 4px; }
+        .hcb-row {
+            display: flex; align-items: center; gap: 14px;
+            padding: 14px; background: rgba(255,255,255,0.06);
+            border-radius: 9px; border: 1px solid rgba(255,255,255,0.08);
+        }
+        .hcb-ico {
+            width: 42px; height: 42px; background: var(--teal);
+            border-radius: 10px; display: flex; align-items: center;
+            justify-content: center; font-size: 20px; flex-shrink: 0;
+        }
+        .hcb-label { font-size: 11px; color: rgba(255,255,255,0.45); margin-bottom: 2px; }
+        .hcb-value { font-size: 14px; font-weight: 600; color: white; }
+
+        /* SHARED */
+        section { padding: 88px 0; }
+        .s-tag { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.18em; color: var(--teal); margin-bottom: 10px; display: block; }
+        .s-title { font-size: clamp(24px, 3.5vw, 38px); font-weight: 800; line-height: 1.16; margin-bottom: 14px; }
+        .s-desc { font-size: 15px; color: var(--text-dim); line-height: 1.72; }
+
+        /* SOINS */
+        #soins { background: var(--white); }
+        .soins-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 48px; }
+        .soin-card {
+            border: 1.5px solid var(--border); border-radius: 12px; padding: 26px 22px;
+            transition: all 0.25s; background: var(--bg);
+        }
+        .soin-card:hover { border-color: var(--teal); transform: translateY(-3px); box-shadow: 0 10px 28px rgba(13,148,136,0.1); }
+        .soin-ico { font-size: 30px; margin-bottom: 14px; }
+        .soin-title { font-size: 16px; font-weight: 700; margin-bottom: 8px; }
+        .soin-desc { font-size: 13px; color: var(--text-dim); line-height: 1.65; }
+
+        /* PARCOURS */
+        #parcours { background: var(--bg2); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+        .parcours-steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-top: 48px; }
+        .p-step { text-align: center; padding: 28px 16px; }
+        .p-num {
+            width: 52px; height: 52px; border-radius: 50%;
+            background: var(--teal); color: white;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 18px; font-weight: 800;
+            margin: 0 auto 16px;
+        }
+        .p-title { font-size: 15px; font-weight: 700; margin-bottom: 8px; }
+        .p-desc { font-size: 13px; color: var(--text-dim); line-height: 1.65; }
+
+        /* EQUIPE */
+        #equipe { background: var(--white); }
+        .equipe-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; margin-top: 48px; }
+        .medecin-card { border-radius: 12px; overflow: hidden; border: 1px solid var(--border); background: var(--bg); }
+        .medecin-photo {
+            height: 200px; background: linear-gradient(135deg, #ccfbf1, #99f6e4);
+            display: flex; align-items: center; justify-content: center; font-size: 64px;
+        }
+        .medecin-info { padding: 20px; }
+        .medecin-name { font-size: 17px; font-weight: 700; margin-bottom: 4px; }
+        .medecin-spec { font-size: 12px; color: var(--teal); font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 10px; }
+        .medecin-bio { font-size: 13px; color: var(--text-dim); line-height: 1.65; margin-bottom: 12px; }
+        .medecin-rdv {
+            display: inline-block; font-size: 12px; font-weight: 600; color: var(--teal);
+            text-decoration: none; border: 1.5px solid var(--teal); padding: 6px 14px; border-radius: 5px;
+            transition: all 0.2s;
+        }
+        .medecin-rdv:hover { background: var(--teal); color: white; }
+
+        /* AVIS */
+        #avis { background: var(--bg2); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+        .avis-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 48px; }
+        .avis-card { background: var(--white); border: 1px solid var(--border); border-radius: 12px; padding: 22px; }
+        .a-stars { color: #fbbf24; font-size: 13px; margin-bottom: 10px; }
+        .a-text { font-size: 13px; color: var(--text-dim); line-height: 1.7; margin-bottom: 16px; }
+        .a-author { display: flex; align-items: center; gap: 10px; }
+        .a-avatar { width: 36px; height: 36px; border-radius: 50%; background: var(--teal); color: white; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; flex-shrink: 0; }
+        .a-name { font-size: 13px; font-weight: 600; }
+        .a-date { font-size: 11px; color: var(--text-muted); }
+
+        /* RDV */
+        #rdv { background: var(--white); }
+        .rdv-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; margin-top: 48px; }
+        .rdv-info h3 { font-size: 20px; font-weight: 700; margin-bottom: 14px; }
+        .rdv-info p { font-size: 14px; color: var(--text-dim); line-height: 1.72; margin-bottom: 28px; }
+        .cabinet-info { display: flex; flex-direction: column; gap: 14px; }
+        .ci-row { display: flex; align-items: flex-start; gap: 12px; padding: 12px; background: var(--bg2); border-radius: 8px; }
+        .ci-ico { font-size: 18px; flex-shrink: 0; padding-top: 1px; }
+        .ci-label { font-size: 11px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 3px; }
+        .ci-value { font-size: 13px; font-weight: 600; }
+        .rdv-form { display: flex; flex-direction: column; gap: 14px; }
+        .rdv-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+        .rdv-group { display: flex; flex-direction: column; gap: 5px; }
+        .rdv-group label { font-size: 12px; font-weight: 600; color: var(--text-dim); }
+        .rdv-group input, .rdv-group select, .rdv-group textarea {
+            border: 1.5px solid var(--border); border-radius: 7px; padding: 11px 14px;
+            font-size: 14px; font-family: inherit; color: var(--text); background: var(--bg);
+            outline: none; transition: border-color 0.2s;
+        }
+        .rdv-group input:focus, .rdv-group select:focus, .rdv-group textarea:focus { border-color: var(--teal); }
+        .rdv-submit {
+            background: var(--teal); color: white; border: none;
+            padding: 14px 28px; border-radius: 7px;
+            font-size: 14px; font-weight: 700; cursor: pointer;
+            transition: background 0.2s; font-family: inherit;
+        }
+        .rdv-submit:hover { background: var(--teal2); }
+
+        /* FOOTER */
+        footer { background: var(--dark); padding: 52px 0 28px; color: white; }
+        .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 48px; margin-bottom: 40px; }
+        .footer-name { font-size: 18px; font-weight: 800; margin-bottom: 10px; color: #5eead4; }
+        .footer-sub { font-size: 13px; color: rgba(255,255,255,0.45); line-height: 1.7; }
+        .f-col-title { font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(255,255,255,0.35); margin-bottom: 16px; }
+        .f-col ul { list-style: none; display: flex; flex-direction: column; gap: 9px; }
+        .f-col a { font-size: 13px; color: rgba(255,255,255,0.6); text-decoration: none; transition: color 0.2s; }
+        .f-col a:hover { color: #5eead4; }
+        .footer-bottom { border-top: 1px solid rgba(255,255,255,0.08); padding-top: 24px; display: flex; justify-content: space-between; font-size: 12px; color: rgba(255,255,255,0.3); }
+
+        @media (max-width: 900px) {
+            .hero .container, .rdv-grid, .footer-grid { grid-template-columns: 1fr; gap: 36px; }
+            .soins-grid, .equipe-grid, .avis-grid { grid-template-columns: 1fr 1fr; }
+            .parcours-steps { grid-template-columns: repeat(2, 1fr); }
+            .nav-links, .nav-rdv { display: none; }
+        }
+        @media (max-width: 560px) {
+            .soins-grid, .equipe-grid, .avis-grid, .parcours-steps { grid-template-columns: 1fr; }
+            .rdv-row { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="demo-bar">
+    <span>✦ Site exemple — Secteur Santé & Médecine</span>
+    <a href="index.html">← Retour au portfolio</a>
+</div>
+
+<nav>
+    <div class="inner">
+        <a href="#" class="nav-logo">
+            <div class="nav-logo-mark">🦷</div>
+            <div class="nav-logo-text">
+                <div class="name">Cabinet Dr. Moreau</div>
+                <div class="sub">Chirurgien-Dentiste · Nantes</div>
+            </div>
+        </a>
+        <ul class="nav-links">
+            <li><a href="#soins">Soins</a></li>
+            <li><a href="#parcours">Votre visite</a></li>
+            <li><a href="#equipe">L'équipe</a></li>
+            <li><a href="#avis">Avis patients</a></li>
+            <li><a href="#rdv">Rendez-vous</a></li>
+        </ul>
+        <a href="#rdv" class="nav-rdv">Prendre rendez-vous</a>
+    </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+    <div class="container">
+        <div>
+            <div class="hero-badge">✓ Cabinet conventionné secteur 1 · Nantes Centre</div>
+            <h1>Un cabinet dentaire<br>où <span>vous vous sentez<br>en confiance</span></h1>
+            <p class="hero-desc">Soins conservateurs, esthétiques, implantologie et orthodontie — le Dr. Moreau et son équipe prennent soin de votre santé bucco-dentaire dans un environnement moderne et apaisant.</p>
+            <div class="hero-btns">
+                <a href="#rdv" class="btn-teal">Prendre rendez-vous</a>
+                <a href="#soins" class="btn-ghost-white">Nos soins</a>
+            </div>
+        </div>
+        <div class="hero-card-box">
+            <div class="hero-card-box-title">Informations pratiques</div>
+            <div class="hcb-row">
+                <div class="hcb-ico">📞</div>
+                <div>
+                    <div class="hcb-label">Téléphone</div>
+                    <div class="hcb-value">02 40 XX XX XX</div>
+                </div>
+            </div>
+            <div class="hcb-row">
+                <div class="hcb-ico">🕒</div>
+                <div>
+                    <div class="hcb-label">Horaires</div>
+                    <div class="hcb-value">Lun – Ven · 8h30 à 19h</div>
+                </div>
+            </div>
+            <div class="hcb-row">
+                <div class="hcb-ico">📍</div>
+                <div>
+                    <div class="hcb-label">Adresse</div>
+                    <div class="hcb-value">18 rue de Strasbourg, 44000 Nantes</div>
+                </div>
+            </div>
+            <div class="hcb-row">
+                <div class="hcb-ico">🅿️</div>
+                <div>
+                    <div class="hcb-label">Accès</div>
+                    <div class="hcb-value">Tramway ligne 1 · Parking à 100 m</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- SOINS -->
+<section id="soins">
+    <div class="container">
+        <span class="s-tag">Nos spécialités</span>
+        <h2 class="s-title">Des soins adaptés à chaque besoin</h2>
+        <p class="s-desc" style="max-width: 520px;">Notre cabinet propose une prise en charge globale de votre santé dentaire, du bilan préventif aux traitements les plus complexes.</p>
+        <div class="soins-grid">
+            <div class="soin-card">
+                <div class="soin-ico">🦷</div>
+                <div class="soin-title">Soins conservateurs</div>
+                <p class="soin-desc">Détartrage, dévitalisation, traitement des caries. Nous préservons vos dents naturelles en priorité.</p>
+            </div>
+            <div class="soin-card">
+                <div class="soin-ico">✨</div>
+                <div class="soin-title">Dentisterie esthétique</div>
+                <p class="soin-desc">Blanchiment, facettes en céramique, composite cosmétique. Un sourire harmonieux et naturel.</p>
+            </div>
+            <div class="soin-card">
+                <div class="soin-ico">🔩</div>
+                <div class="soin-title">Implantologie</div>
+                <p class="soin-desc">Pose d'implants pour remplacer une ou plusieurs dents manquantes. Résultat durable et esthétique.</p>
+            </div>
+            <div class="soin-card">
+                <div class="soin-ico">😁</div>
+                <div class="soin-title">Orthodontie</div>
+                <p class="soin-desc">Aligneurs transparents (gouttières) et appareils fixes pour adultes et adolescents.</p>
+            </div>
+            <div class="soin-card">
+                <div class="soin-ico">🛡️</div>
+                <div class="soin-title">Parodontologie</div>
+                <p class="soin-desc">Traitement des maladies des gencives. Détartrage sous-gingival, surfaçage radiculaire.</p>
+            </div>
+            <div class="soin-card">
+                <div class="soin-ico">👶</div>
+                <div class="soin-title">Dentisterie pédiatrique</div>
+                <p class="soin-desc">Suivi des enfants dès 3 ans. Bilan de croissance, prévention et soins dans un environnement rassurant.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- PARCOURS -->
+<section id="parcours">
+    <div class="container">
+        <span class="s-tag">Votre visite</span>
+        <h2 class="s-title">Un accompagnement à chaque étape</h2>
+        <div class="parcours-steps">
+            <div class="p-step">
+                <div class="p-num">1</div>
+                <div class="p-title">Prise de rendez-vous</div>
+                <p class="p-desc">En ligne, par téléphone ou par email. Disponibilité en moins de 48 h pour les nouveaux patients.</p>
+            </div>
+            <div class="p-step">
+                <div class="p-num">2</div>
+                <div class="p-title">Bilan initial</div>
+                <p class="p-desc">Radiographies numériques, photographies et examen clinique complet. Votre dossier est ouvert et conservé.</p>
+            </div>
+            <div class="p-step">
+                <div class="p-num">3</div>
+                <div class="p-title">Plan de traitement</div>
+                <p class="p-desc">Le Dr. Moreau vous présente les soins nécessaires, les délais et les coûts. Aucune surprise.</p>
+            </div>
+            <div class="p-step">
+                <div class="p-num">4</div>
+                <div class="p-title">Soins & suivi</div>
+                <p class="p-desc">Réalisation des soins dans les délais convenus, avec un suivi régulier et des rappels de contrôle.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- EQUIPE -->
+<section id="equipe">
+    <div class="container">
+        <span class="s-tag">Notre équipe</span>
+        <h2 class="s-title">Des praticiens engagés</h2>
+        <div class="equipe-grid">
+            <div class="medecin-card">
+                <div class="medecin-photo">🦷</div>
+                <div class="medecin-info">
+                    <div class="medecin-name">Dr. Élise Moreau</div>
+                    <div class="medecin-spec">Chirurgien-Dentiste · Gérante</div>
+                    <p class="medecin-bio">Diplômée de la faculté de Nantes en 2007. Spécialisation en implantologie et en dentisterie esthétique. Formatrice aux nouvelles techniques d'aligneurs.</p>
+                    <a href="#rdv" class="medecin-rdv">Prendre rendez-vous</a>
+                </div>
+            </div>
+            <div class="medecin-card">
+                <div class="medecin-photo">😁</div>
+                <div class="medecin-info">
+                    <div class="medecin-name">Dr. Antoine Garnier</div>
+                    <div class="medecin-spec">Orthodontiste</div>
+                    <p class="medecin-bio">Spécialiste en orthodontie adulte et pédiatrique. 12 ans d'expérience, certifié Invisalign Diamond Plus. Consultation le mardi et le jeudi.</p>
+                    <a href="#rdv" class="medecin-rdv">Prendre rendez-vous</a>
+                </div>
+            </div>
+            <div class="medecin-card">
+                <div class="medecin-photo">✨</div>
+                <div class="medecin-info">
+                    <div class="medecin-name">Dr. Léa Blanchard</div>
+                    <div class="medecin-spec">Chirurgien-Dentiste</div>
+                    <p class="medecin-bio">Spécialiste en dentisterie pédiatrique et parodontologie. Formée à la sédation consciente pour les patients anxieux.</p>
+                    <a href="#rdv" class="medecin-rdv">Prendre rendez-vous</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- AVIS -->
+<section id="avis">
+    <div class="container">
+        <span class="s-tag">Avis patients</span>
+        <h2 class="s-title">Ce que disent nos patients</h2>
+        <div class="avis-grid">
+            <div class="avis-card">
+                <div class="a-stars">★★★★★</div>
+                <p class="a-text">« J'avais une peur bleue du dentiste. Dès la première consultation, le Dr. Moreau a pris le temps de tout m'expliquer. Aujourd'hui je n'appréhende plus du tout mes rendez-vous. L'équipe est vraiment exceptionnelle. »</p>
+                <div class="a-author">
+                    <div class="a-avatar">NP</div>
+                    <div>
+                        <div class="a-name">Nathalie P.</div>
+                        <div class="a-date">Il y a 2 semaines</div>
+                    </div>
+                </div>
+            </div>
+            <div class="avis-card">
+                <div class="a-stars">★★★★★</div>
+                <p class="a-text">« Pose d'implant parfaitement réalisée, sans douleur. Suivi sérieux à chaque étape. J'ai retrouvé un sourire dont j'avais honte depuis des années. Merci à toute l'équipe pour votre professionnalisme. »</p>
+                <div class="a-author">
+                    <div class="a-avatar">JL</div>
+                    <div>
+                        <div class="a-name">Jean-Louis M.</div>
+                        <div class="a-date">Il y a 1 mois</div>
+                    </div>
+                </div>
+            </div>
+            <div class="avis-card">
+                <div class="a-stars">★★★★★</div>
+                <p class="a-text">« Traitement Invisalign terminé après 14 mois. Le résultat est bluffant, mes dents sont parfaitement alignées. Le Dr. Garnier a été d'une patience et d'une disponibilité remarquables tout au long du traitement. »</p>
+                <div class="a-author">
+                    <div class="a-avatar">CO</div>
+                    <div>
+                        <div class="a-name">Céline O.</div>
+                        <div class="a-date">Il y a 3 semaines</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- RDV -->
+<section id="rdv">
+    <div class="container">
+        <span class="s-tag">Rendez-vous</span>
+        <h2 class="s-title">Réservez votre consultation</h2>
+        <div class="rdv-grid">
+            <div class="rdv-info">
+                <h3>Nouveau patient ou patient régulier</h3>
+                <p>Remplissez le formulaire ci-contre et nous vous confirmons votre rendez-vous dans les 4 heures. Vous pouvez également nous appeler directement.</p>
+                <div class="cabinet-info">
+                    <div class="ci-row">
+                        <div class="ci-ico">📞</div>
+                        <div>
+                            <div class="ci-label">Téléphone</div>
+                            <div class="ci-value">02 40 XX XX XX</div>
+                        </div>
+                    </div>
+                    <div class="ci-row">
+                        <div class="ci-ico">📧</div>
+                        <div>
+                            <div class="ci-label">Email</div>
+                            <div class="ci-value">contact@cabinet-moreau-nantes.fr</div>
+                        </div>
+                    </div>
+                    <div class="ci-row">
+                        <div class="ci-ico">🕒</div>
+                        <div>
+                            <div class="ci-label">Horaires</div>
+                            <div class="ci-value">Lun – Ven · 8h30 – 19h00</div>
+                        </div>
+                    </div>
+                    <div class="ci-row">
+                        <div class="ci-ico">📍</div>
+                        <div>
+                            <div class="ci-label">Adresse</div>
+                            <div class="ci-value">18 rue de Strasbourg, 44000 Nantes</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <form class="rdv-form" id="rdvForm">
+                <div class="rdv-row">
+                    <div class="rdv-group">
+                        <label>Prénom</label>
+                        <input type="text" placeholder="Marie" required>
+                    </div>
+                    <div class="rdv-group">
+                        <label>Nom</label>
+                        <input type="text" placeholder="Dupont" required>
+                    </div>
+                </div>
+                <div class="rdv-group">
+                    <label>Téléphone</label>
+                    <input type="tel" placeholder="06 XX XX XX XX" required>
+                </div>
+                <div class="rdv-group">
+                    <label>Email</label>
+                    <input type="email" placeholder="marie@email.fr">
+                </div>
+                <div class="rdv-group">
+                    <label>Praticien souhaité</label>
+                    <select>
+                        <option>Dr. Élise Moreau (soins généraux)</option>
+                        <option>Dr. Antoine Garnier (orthodontie)</option>
+                        <option>Dr. Léa Blanchard (pédiatrique / paro)</option>
+                        <option>Sans préférence</option>
+                    </select>
+                </div>
+                <div class="rdv-group">
+                    <label>Motif de consultation</label>
+                    <select>
+                        <option>Bilan / Première consultation</option>
+                        <option>Détartrage</option>
+                        <option>Douleur / Urgence</option>
+                        <option>Blanchiment</option>
+                        <option>Implant</option>
+                        <option>Orthodontie</option>
+                        <option>Autre</option>
+                    </select>
+                </div>
+                <div class="rdv-row">
+                    <div class="rdv-group">
+                        <label>Date souhaitée</label>
+                        <input type="date">
+                    </div>
+                    <div class="rdv-group">
+                        <label>Créneau préféré</label>
+                        <select>
+                            <option>Matin (8h30 – 12h)</option>
+                            <option>Après-midi (14h – 17h)</option>
+                            <option>Fin de journée (17h – 19h)</option>
+                        </select>
+                    </div>
+                </div>
+                <button type="submit" class="rdv-submit">Envoyer ma demande de rendez-vous →</button>
+            </form>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <div class="container">
+        <div class="footer-grid">
+            <div>
+                <div class="footer-name">Cabinet Dr. Moreau</div>
+                <p class="footer-sub">Cabinet dentaire conventionné secteur 1 à Nantes.<br>Soins conservateurs, esthétiques, implantologie et orthodontie.</p>
+            </div>
+            <div class="f-col">
+                <div class="f-col-title">Soins</div>
+                <ul>
+                    <li><a href="#">Soins conservateurs</a></li>
+                    <li><a href="#">Dentisterie esthétique</a></li>
+                    <li><a href="#">Implantologie</a></li>
+                    <li><a href="#">Orthodontie</a></li>
+                    <li><a href="#">Parodontologie</a></li>
+                </ul>
+            </div>
+            <div class="f-col">
+                <div class="f-col-title">Cabinet</div>
+                <ul>
+                    <li><a href="#">18 rue de Strasbourg</a></li>
+                    <li><a href="#">44000 Nantes</a></li>
+                    <li><a href="#">02 40 XX XX XX</a></li>
+                    <li><a href="#">Mentions légales</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span>© 2024 Cabinet Dr. Moreau — Chirurgien-Dentiste à Nantes</span>
+            <span>Site réalisé par WebVitrine</span>
+        </div>
+    </div>
+</footer>
+
+<script>
+    document.getElementById('rdvForm').addEventListener('submit', e => {
+        e.preventDefault();
+        const btn = e.target.querySelector('.rdv-submit');
+        btn.textContent = '✓ Demande envoyée — confirmation dans les 4 heures';
+        btn.style.background = '#059669';
+        btn.disabled = true;
+    });
+</script>
+</body>
+</html>

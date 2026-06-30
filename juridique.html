@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cabinet Maître Rousseau & Associés — Avocats à Paris</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --navy: #0f1b2d;
+            --navy2: #162035;
+            --navy3: #1d2a40;
+            --gold: #c9a84c;
+            --gold2: #b89438;
+            --gold-light: #e4c878;
+            --cream: #f7f4ee;
+            --cream2: #ede9e0;
+            --text: #0f1b2d;
+            --text-dim: #4a5568;
+            --text-muted: #718096;
+            --border: #ddd6c8;
+            --border-dark: rgba(201,168,76,0.2);
+        }
+
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Inter', sans-serif; background: var(--cream); color: var(--text); overflow-x: hidden; }
+        .container { max-width: 1140px; margin: 0 auto; padding: 0 28px; }
+
+        .demo-bar {
+            background: rgba(79,121,249,0.08); border-bottom: 1px solid rgba(79,121,249,0.2);
+            padding: 8px 28px; display: flex; align-items: center; justify-content: space-between;
+            font-size: 12px; color: #4f79f9;
+        }
+        .demo-bar a { color: #4f79f9; text-decoration: none; font-weight: 600; }
+
+        /* NAV */
+        nav {
+            background: var(--navy);
+            position: sticky; top: 0; z-index: 100;
+        }
+        nav .inner {
+            max-width: 1140px; margin: 0 auto; padding: 0 28px;
+            display: flex; align-items: center; justify-content: space-between; height: 68px;
+        }
+        .nav-logo {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 18px; font-weight: 600; color: var(--gold-light); text-decoration: none;
+        }
+        .nav-logo span { color: rgba(255,255,255,0.5); font-weight: 300; font-size: 15px; margin-left: 4px; }
+        .nav-links { display: flex; gap: 28px; list-style: none; }
+        .nav-links a { text-decoration: none; color: rgba(255,255,255,0.65); font-size: 13px; font-weight: 400; letter-spacing: 0.04em; transition: color 0.2s; }
+        .nav-links a:hover { color: var(--gold); }
+        .nav-contact {
+            border: 1px solid rgba(201,168,76,0.45); color: var(--gold);
+            text-decoration: none; padding: 9px 20px;
+            font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
+            transition: all 0.2s;
+        }
+        .nav-contact:hover { background: var(--gold); color: var(--navy); }
+
+        /* HERO */
+        .hero {
+            background: var(--navy);
+            padding: 96px 0 100px; position: relative; overflow: hidden;
+        }
+        .hero::before {
+            content: ''; position: absolute; top: 0; right: 0;
+            width: 40%; height: 100%;
+            background: linear-gradient(160deg, rgba(201,168,76,0.04) 0%, transparent 60%);
+            border-left: 1px solid rgba(201,168,76,0.08);
+        }
+        .hero::after {
+            content: ''; position: absolute; bottom: 0; left: 0;
+            width: 100%; height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(201,168,76,0.25), transparent);
+        }
+        .hero .container { position: relative; z-index: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: center; }
+        .hero-tag {
+            font-size: 10px; letter-spacing: 0.3em; text-transform: uppercase;
+            color: var(--gold); margin-bottom: 24px; display: block;
+        }
+        .hero h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(38px, 5vw, 62px); font-weight: 300;
+            color: white; line-height: 1.08; margin-bottom: 22px;
+        }
+        .hero h1 em { font-style: italic; color: var(--gold-light); }
+        .hero-desc { font-size: 15px; color: rgba(255,255,255,0.6); line-height: 1.8; margin-bottom: 36px; }
+        .hero-btns { display: flex; gap: 14px; flex-wrap: wrap; }
+        .btn-gold {
+            display: inline-block; background: var(--gold); color: var(--navy);
+            text-decoration: none; padding: 13px 28px; font-size: 13px; font-weight: 700;
+            letter-spacing: 0.06em; text-transform: uppercase; transition: background 0.2s;
+        }
+        .btn-gold:hover { background: var(--gold-light); }
+        .btn-outline-gold {
+            display: inline-block; border: 1px solid rgba(201,168,76,0.4); color: var(--gold);
+            text-decoration: none; padding: 12px 26px; font-size: 13px; font-weight: 600;
+            letter-spacing: 0.06em; text-transform: uppercase; transition: all 0.2s;
+        }
+        .btn-outline-gold:hover { background: rgba(201,168,76,0.08); border-color: var(--gold); }
+        .hero-right { display: flex; flex-direction: column; gap: 12px; }
+        .hero-card {
+            background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.07);
+            border-left: 3px solid var(--gold); padding: 18px 20px;
+        }
+        .hero-card-label { font-size: 10px; letter-spacing: 0.15em; text-transform: uppercase; color: rgba(255,255,255,0.35); margin-bottom: 5px; }
+        .hero-card-value { font-size: 15px; font-weight: 600; color: white; }
+
+        /* SHARED */
+        section { padding: 92px 0; }
+        .s-tag { font-size: 10px; letter-spacing: 0.28em; text-transform: uppercase; color: var(--gold2); margin-bottom: 14px; display: block; }
+        .s-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(28px, 4.5vw, 48px); font-weight: 300; line-height: 1.12; margin-bottom: 14px;
+        }
+        .s-title em { font-style: italic; color: var(--navy); }
+        .s-desc { font-size: 15px; color: var(--text-dim); line-height: 1.78; }
+
+        /* DOMAINES */
+        #domaines { background: var(--cream2); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+        .domaines-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--border); margin-top: 48px; }
+        .domaine-panel {
+            background: var(--cream2); padding: 32px 24px;
+            transition: background 0.3s;
+        }
+        .domaine-panel:hover { background: var(--cream); }
+        .dp-ico { font-size: 28px; margin-bottom: 16px; }
+        .dp-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 20px; font-weight: 600; margin-bottom: 10px; color: var(--navy);
+        }
+        .dp-desc { font-size: 13px; color: var(--text-dim); line-height: 1.65; margin-bottom: 16px; }
+        .dp-link { font-size: 12px; font-weight: 600; color: var(--gold2); text-decoration: none; letter-spacing: 0.04em; border-bottom: 1px solid rgba(180,130,50,0.3); padding-bottom: 2px; }
+
+        /* DEMARCHE */
+        #demarche { background: var(--navy); }
+        #demarche .s-tag { color: var(--gold); }
+        #demarche .s-title { color: white; }
+        #demarche .s-title em { color: var(--gold-light); }
+        .demarche-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; margin-top: 52px; }
+        .d-step { }
+        .d-num {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 60px; font-weight: 600; color: var(--gold);
+            line-height: 1; margin-bottom: 20px; opacity: 0.7;
+        }
+        .d-title { font-size: 16px; font-weight: 700; color: white; margin-bottom: 10px; }
+        .d-desc { font-size: 13px; color: rgba(255,255,255,0.55); line-height: 1.7; }
+        .d-divider { width: 32px; height: 1px; background: rgba(201,168,76,0.3); margin-bottom: 20px; }
+
+        /* EQUIPE */
+        #equipe { background: var(--cream); border-top: 1px solid var(--border); }
+        .equipe-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; margin-top: 52px; }
+        .avocat-card { border: 1px solid var(--border); background: var(--cream); overflow: hidden; }
+        .avocat-photo {
+            height: 220px; display: flex; align-items: center; justify-content: center; font-size: 64px;
+        }
+        .avocat-card:nth-child(1) .avocat-photo { background: linear-gradient(135deg, var(--cream2), var(--border)); }
+        .avocat-card:nth-child(2) .avocat-photo { background: linear-gradient(135deg, #dae4f0, #c8d8e8); }
+        .avocat-card:nth-child(3) .avocat-photo { background: linear-gradient(135deg, var(--cream2), #e8e0cc); }
+        .avocat-info { padding: 22px 20px; }
+        .avocat-name {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 22px; font-weight: 600; color: var(--navy); margin-bottom: 4px;
+        }
+        .avocat-title { font-size: 11px; color: var(--gold2); font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 12px; }
+        .avocat-specs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+        .avocat-spec {
+            background: var(--cream2); border: 1px solid var(--border);
+            padding: 3px 10px; font-size: 11px; color: var(--text-dim);
+        }
+        .avocat-bio { font-size: 13px; color: var(--text-dim); line-height: 1.7; }
+
+        /* CHIFFRES */
+        #chiffres { background: var(--cream2); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+        .chiffres-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; margin-top: 32px; }
+        .chiffre-item { text-align: center; padding: 28px 16px; }
+        .chiffre-num {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 56px; font-weight: 600; color: var(--navy); line-height: 1; margin-bottom: 8px;
+        }
+        .chiffre-label { font-size: 13px; color: var(--text-dim); line-height: 1.5; }
+
+        /* AVIS */
+        #avis { background: var(--cream); border-top: 1px solid var(--border); }
+        .avis-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 48px; }
+        .avis-card { background: var(--cream2); border: 1px solid var(--border); padding: 26px; }
+        .a-stars { color: #c8931a; font-size: 13px; margin-bottom: 12px; }
+        .a-text { font-family: 'Cormorant Garamond', serif; font-size: 17px; font-style: italic; color: var(--navy); line-height: 1.7; margin-bottom: 18px; font-weight: 300; }
+        .a-author-name { font-size: 13px; font-weight: 700; color: var(--navy); }
+        .a-author-detail { font-size: 11px; color: var(--text-muted); }
+
+        /* CONTACT */
+        #contact { background: var(--cream2); border-top: 1px solid var(--border); }
+        .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; margin-top: 48px; }
+        .contact-info { }
+        .ci-block { margin-bottom: 24px; padding-bottom: 24px; border-bottom: 1px solid var(--border); }
+        .ci-block:last-child { border-bottom: none; }
+        .ci-label { font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold2); margin-bottom: 6px; }
+        .ci-value { font-size: 15px; font-weight: 600; color: var(--navy); }
+        .ci-sub { font-size: 13px; color: var(--text-dim); margin-top: 2px; }
+        .contact-form { display: flex; flex-direction: column; gap: 14px; }
+        .cf-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+        .cf-group { display: flex; flex-direction: column; gap: 5px; }
+        .cf-group label { font-size: 11px; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.1em; }
+        .cf-group input, .cf-group select, .cf-group textarea {
+            border: 1.5px solid var(--border); background: var(--cream);
+            padding: 12px 14px; color: var(--text); font-size: 14px; font-family: inherit;
+            outline: none; transition: border-color 0.2s;
+        }
+        .cf-group input:focus, .cf-group select:focus { border-color: var(--gold2); }
+        .cf-group select option { background: var(--cream); }
+        .cf-group textarea { resize: vertical; min-height: 100px; }
+        .cf-confidential { font-size: 12px; color: var(--text-muted); font-style: italic; }
+        .cf-submit {
+            background: var(--navy); color: white; border: none;
+            padding: 14px 28px; font-size: 13px; font-weight: 700;
+            letter-spacing: 0.08em; text-transform: uppercase;
+            cursor: pointer; transition: background 0.2s; font-family: inherit;
+        }
+        .cf-submit:hover { background: var(--navy2); }
+
+        /* FOOTER */
+        footer { background: var(--navy); padding: 52px 0 28px; color: rgba(255,255,255,0.7); }
+        .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 48px; margin-bottom: 40px; }
+        .footer-logo { font-family: 'Cormorant Garamond', serif; font-size: 22px; color: var(--gold-light); margin-bottom: 12px; }
+        .footer-tagline { font-size: 13px; color: rgba(255,255,255,0.4); line-height: 1.75; }
+        .f-col-title { font-size: 10px; letter-spacing: 0.22em; text-transform: uppercase; color: rgba(255,255,255,0.28); margin-bottom: 16px; }
+        .f-col ul { list-style: none; display: flex; flex-direction: column; gap: 9px; }
+        .f-col a { font-size: 13px; color: rgba(255,255,255,0.5); text-decoration: none; transition: color 0.2s; }
+        .f-col a:hover { color: var(--gold); }
+        .footer-bottom { border-top: 1px solid rgba(255,255,255,0.08); padding-top: 24px; display: flex; justify-content: space-between; font-size: 12px; color: rgba(255,255,255,0.25); flex-wrap: wrap; gap: 8px; }
+
+        @media (max-width: 1000px) {
+            .domaines-grid { grid-template-columns: repeat(2, 1fr); }
+            .chiffres-grid { grid-template-columns: repeat(2, 1fr); }
+            .demarche-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media (max-width: 900px) {
+            .hero .container, .contact-grid, .footer-grid { grid-template-columns: 1fr; gap: 36px; }
+            .equipe-grid, .avis-grid { grid-template-columns: 1fr 1fr; }
+            .nav-links, .nav-contact { display: none; }
+        }
+        @media (max-width: 600px) {
+            .domaines-grid, .equipe-grid, .avis-grid, .chiffres-grid, .demarche-grid { grid-template-columns: 1fr; }
+            .cf-row { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="demo-bar">
+    <span>✦ Site exemple — Secteur Juridique & Finance</span>
+    <a href="index.html">← Retour au portfolio</a>
+</div>
+
+<nav>
+    <div class="inner">
+        <a href="#" class="nav-logo">Maître Rousseau & Associés <span>Avocats au Barreau de Paris</span></a>
+        <ul class="nav-links">
+            <li><a href="#domaines">Domaines</a></li>
+            <li><a href="#demarche">Notre approche</a></li>
+            <li><a href="#equipe">L'équipe</a></li>
+            <li><a href="#avis">Références</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+        <a href="#contact" class="nav-contact">Consultation</a>
+    </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+    <div class="container">
+        <div>
+            <span class="hero-tag">Cabinet d'avocats · Paris 8<sup>e</sup> · Depuis 2001</span>
+            <h1>Votre droit,<br>défendu avec<br><em>rigueur</em></h1>
+            <p class="hero-desc">Cabinet pluridisciplinaire spécialisé en droit des affaires, droit de la famille et droit immobilier. Maître Rousseau et ses associés vous accompagnent avec discernement et efficacité.</p>
+            <div class="hero-btns">
+                <a href="#contact" class="btn-gold">Prendre rendez-vous</a>
+                <a href="#domaines" class="btn-outline-gold">Nos domaines</a>
+            </div>
+        </div>
+        <div class="hero-right">
+            <div class="hero-card">
+                <div class="hero-card-label">Barreau</div>
+                <div class="hero-card-value">Paris — Inscrit depuis 2001</div>
+            </div>
+            <div class="hero-card">
+                <div class="hero-card-label">Langues</div>
+                <div class="hero-card-value">Français · Anglais · Espagnol</div>
+            </div>
+            <div class="hero-card">
+                <div class="hero-card-label">Honoraires</div>
+                <div class="hero-card-value">Consultation initiale 150 € TTC</div>
+            </div>
+            <div class="hero-card">
+                <div class="hero-card-label">Disponibilité</div>
+                <div class="hero-card-value">Réponse sous 24 h · Urgences le soir</div>
+            </div>
+            <div class="hero-card">
+                <div class="hero-card-label">Confidentialité</div>
+                <div class="hero-card-value">Secret professionnel absolu garanti</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- DOMAINES -->
+<section id="domaines">
+    <div class="container">
+        <span class="s-tag">Expertises</span>
+        <h2 class="s-title">Nos domaines d'intervention</h2>
+        <p class="s-desc" style="max-width: 520px;">Nous intervenons en conseil et en contentieux, devant toutes les juridictions françaises.</p>
+        <div class="domaines-grid">
+            <div class="domaine-panel">
+                <div class="dp-ico">🏢</div>
+                <div class="dp-title">Droit des affaires</div>
+                <p class="dp-desc">Création de sociétés, fusions-acquisitions, rédaction de contrats commerciaux, baux commerciaux, contentieux entre associés.</p>
+                <a href="#contact" class="dp-link">En savoir plus</a>
+            </div>
+            <div class="domaine-panel">
+                <div class="dp-ico">👨‍👩‍👧</div>
+                <div class="dp-title">Droit de la famille</div>
+                <p class="dp-desc">Divorce (amiable ou contentieux), garde des enfants, pension alimentaire, adoption, successions et partages.</p>
+                <a href="#contact" class="dp-link">En savoir plus</a>
+            </div>
+            <div class="domaine-panel">
+                <div class="dp-ico">🏠</div>
+                <div class="dp-title">Droit immobilier</div>
+                <p class="dp-desc">Transactions, baux d'habitation et commerciaux, copropriété, urbanisme, permis de construire, litiges locatifs.</p>
+                <a href="#contact" class="dp-link">En savoir plus</a>
+            </div>
+            <div class="domaine-panel">
+                <div class="dp-ico">👷</div>
+                <div class="dp-title">Droit du travail</div>
+                <p class="dp-desc">Licenciements, ruptures conventionnelles, harcèlement, contrats de travail, conseil auprès des employeurs et des salariés.</p>
+                <a href="#contact" class="dp-link">En savoir plus</a>
+            </div>
+            <div class="domaine-panel">
+                <div class="dp-ico">⚖️</div>
+                <div class="dp-title">Droit pénal</div>
+                <p class="dp-desc">Défense pénale, infractions économiques et financières, cybercriminalité, comparution immédiate, appel.</p>
+                <a href="#contact" class="dp-link">En savoir plus</a>
+            </div>
+            <div class="domaine-panel">
+                <div class="dp-ico">🌍</div>
+                <div class="dp-title">Droit international</div>
+                <p class="dp-desc">Contrats internationaux, reconnaissance de jugements étrangers, arbitrage international, expatriation.</p>
+                <a href="#contact" class="dp-link">En savoir plus</a>
+            </div>
+            <div class="domaine-panel">
+                <div class="dp-ico">💡</div>
+                <div class="dp-title">Propriété intellectuelle</div>
+                <p class="dp-desc">Marques, brevets, droits d'auteur, protection du nom de domaine, contrefaçon, licences.</p>
+                <a href="#contact" class="dp-link">En savoir plus</a>
+            </div>
+            <div class="domaine-panel">
+                <div class="dp-ico">🛡️</div>
+                <div class="dp-title">Droit des assurances</div>
+                <p class="dp-desc">Litiges avec les assureurs, refus de garantie, indemnisation des préjudices corporels et matériels.</p>
+                <a href="#contact" class="dp-link">En savoir plus</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- DEMARCHE -->
+<section id="demarche">
+    <div class="container">
+        <span class="s-tag">Notre approche</span>
+        <h2 class="s-title" style="color:white;">Rigueur, <em style="color:var(--gold-light)">transparence</em><br>et disponibilité</h2>
+        <div class="demarche-grid">
+            <div class="d-step">
+                <div class="d-num">01</div>
+                <div class="d-divider"></div>
+                <div class="d-title">Consultation initiale</div>
+                <p class="d-desc">Entretien confidentiel d'une heure pour analyser votre situation et vous présenter nos préconisations. Tarif fixe : 150 € TTC.</p>
+            </div>
+            <div class="d-step">
+                <div class="d-num">02</div>
+                <div class="d-divider"></div>
+                <div class="d-title">Stratégie juridique</div>
+                <p class="d-desc">Nous définissons ensemble la meilleure approche, amiable ou contentieuse, en vous présentant les risques et opportunités de chaque voie.</p>
+            </div>
+            <div class="d-step">
+                <div class="d-num">03</div>
+                <div class="d-divider"></div>
+                <div class="d-title">Mise en œuvre</div>
+                <p class="d-desc">Nous assurons la rédaction des actes, la représentation en justice et le suivi des négociations, en vous tenant informé à chaque étape.</p>
+            </div>
+            <div class="d-step">
+                <div class="d-num">04</div>
+                <div class="d-divider"></div>
+                <div class="d-title">Transparence des honoraires</div>
+                <p class="d-desc">Devis préalable systématique. Pas de surprise. Options honoraires au taux horaire, au forfait ou au résultat selon le dossier.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- EQUIPE -->
+<section id="equipe">
+    <div class="container">
+        <span class="s-tag">Notre équipe</span>
+        <h2 class="s-title">Des avocats <em>engagés</em></h2>
+        <div class="equipe-grid">
+            <div class="avocat-card">
+                <div class="avocat-photo">⚖️</div>
+                <div class="avocat-info">
+                    <div class="avocat-name">Maître Claire Rousseau</div>
+                    <div class="avocat-title">Associée fondatrice</div>
+                    <div class="avocat-specs">
+                        <span class="avocat-spec">Droit des affaires</span>
+                        <span class="avocat-spec">Fusions-acquisitions</span>
+                        <span class="avocat-spec">Droit pénal</span>
+                    </div>
+                    <p class="avocat-bio">Inscrite au barreau de Paris depuis 2001. Ancienne du cabinet Jones Day et de Roland Berger. Membre du réseau Eurojuris International. Maître de conférences associée à l'Université Paris II (Panthéon-Assas).</p>
+                </div>
+            </div>
+            <div class="avocat-card">
+                <div class="avocat-photo">📋</div>
+                <div class="avocat-info">
+                    <div class="avocat-name">Maître Thomas Garnier</div>
+                    <div class="avocat-title">Associé</div>
+                    <div class="avocat-specs">
+                        <span class="avocat-spec">Droit de la famille</span>
+                        <span class="avocat-spec">Successions</span>
+                        <span class="avocat-spec">Médiation</span>
+                    </div>
+                    <p class="avocat-bio">Spécialiste en droit de la famille et des successions. Médiateur certifié CMAP. Approche privilégiant le dialogue et la solution amiable. 18 ans d'expérience, dont 5 ans à Londres (Gray's Inn).</p>
+                </div>
+            </div>
+            <div class="avocat-card">
+                <div class="avocat-photo">🏠</div>
+                <div class="avocat-info">
+                    <div class="avocat-name">Maître Sonia Benmoussa</div>
+                    <div class="avocat-title">Collaboratrice senior</div>
+                    <div class="avocat-specs">
+                        <span class="avocat-spec">Droit immobilier</span>
+                        <span class="avocat-spec">Urbanisme</span>
+                        <span class="avocat-spec">Copropriété</span>
+                    </div>
+                    <p class="avocat-bio">Spécialiste du droit immobilier transactionnel et du contentieux locatif. Ancienne juriste d'une grande foncière française. Auteure d'articles publiés dans la Revue de Droit Immobilier.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CHIFFRES -->
+<section id="chiffres">
+    <div class="container">
+        <div class="chiffres-grid">
+            <div class="chiffre-item">
+                <div class="chiffre-num">+23</div>
+                <div class="chiffre-label">Années d'exercice au barreau de Paris</div>
+            </div>
+            <div class="chiffre-item">
+                <div class="chiffre-num">+3 500</div>
+                <div class="chiffre-label">Dossiers traités avec succès</div>
+            </div>
+            <div class="chiffre-item">
+                <div class="chiffre-num">94 %</div>
+                <div class="chiffre-label">Taux de satisfaction client</div>
+            </div>
+            <div class="chiffre-item">
+                <div class="chiffre-num">8</div>
+                <div class="chiffre-label">Domaines de spécialisation couverts</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- AVIS -->
+<section id="avis">
+    <div class="container">
+        <span class="s-tag">Références</span>
+        <h2 class="s-title">Ce qu'ils disent <em>du cabinet</em></h2>
+        <div class="avis-grid">
+            <div class="avis-card">
+                <div class="a-stars">★★★★★</div>
+                <p class="a-text">« Maître Rousseau a géré notre fusion avec une précision et une réactivité remarquables. Un cabinet qui maîtrise les subtilités du droit des affaires tout en restant parfaitement accessible. »</p>
+                <div class="a-author-name">Antoine D., PDG</div>
+                <div class="a-author-detail">Fusion-acquisition · Secteur tech</div>
+            </div>
+            <div class="avis-card">
+                <div class="a-stars">★★★★★</div>
+                <p class="a-text">« Maître Garnier a accompagné notre procédure de divorce avec beaucoup de tact et d'efficacité. Nos enfants ont été au centre de chaque décision. Un professionnel d'exception, humain et compétent. »</p>
+                <div class="a-author-name">Isabelle M.</div>
+                <div class="a-author-detail">Droit de la famille · Divorce</div>
+            </div>
+            <div class="avis-card">
+                <div class="a-stars">★★★★★</div>
+                <p class="a-text">« Litige avec mon locataire qui durait depuis 18 mois. Maître Benmoussa a obtenu l'expulsion en 3 mois. Clarté dans les explications, rapidité d'exécution. Je confie désormais tous mes biens au cabinet. »</p>
+                <div class="a-author-name">Pierre-Henri V.</div>
+                <div class="a-author-detail">Droit immobilier · Contentieux locatif</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+    <div class="container">
+        <span class="s-tag">Contact</span>
+        <h2 class="s-title">Prenez rendez-vous</h2>
+        <div class="contact-grid">
+            <div class="contact-info">
+                <div class="ci-block">
+                    <div class="ci-label">Adresse</div>
+                    <div class="ci-value">8 avenue Montaigne, 75008 Paris</div>
+                    <div class="ci-sub">Métro Alma-Marceau (ligne 9) · Parking George V</div>
+                </div>
+                <div class="ci-block">
+                    <div class="ci-label">Téléphone</div>
+                    <div class="ci-value">01 47 XX XX XX</div>
+                    <div class="ci-sub">Lun – Ven · 8h30 – 19h</div>
+                </div>
+                <div class="ci-block">
+                    <div class="ci-label">Email</div>
+                    <div class="ci-value">contact@rousseau-avocats.fr</div>
+                    <div class="ci-sub">Réponse garantie sous 24 heures</div>
+                </div>
+                <div class="ci-block">
+                    <div class="ci-label">Consultation initiale</div>
+                    <div class="ci-value">150 € TTC · 60 minutes</div>
+                    <div class="ci-sub">En présentiel ou par visioconférence</div>
+                </div>
+                <div style="padding: 18px; border: 1px solid var(--border); background: var(--cream); font-size: 13px; color: var(--text-dim); line-height: 1.7;">
+                    🔒 Toutes vos communications avec le cabinet sont protégées par le secret professionnel absolu.
+                </div>
+            </div>
+            <form class="contact-form" id="contactForm">
+                <div class="cf-row">
+                    <div class="cf-group">
+                        <label>Prénom</label>
+                        <input type="text" placeholder="Jean" required>
+                    </div>
+                    <div class="cf-group">
+                        <label>Nom</label>
+                        <input type="text" placeholder="Dupont" required>
+                    </div>
+                </div>
+                <div class="cf-group">
+                    <label>Email</label>
+                    <input type="email" placeholder="jean@exemple.fr" required>
+                </div>
+                <div class="cf-group">
+                    <label>Téléphone</label>
+                    <input type="tel" placeholder="06 XX XX XX XX">
+                </div>
+                <div class="cf-group">
+                    <label>Domaine juridique concerné</label>
+                    <select>
+                        <option>Droit des affaires</option>
+                        <option>Droit de la famille</option>
+                        <option>Droit immobilier</option>
+                        <option>Droit du travail</option>
+                        <option>Droit pénal</option>
+                        <option>Droit international</option>
+                        <option>Propriété intellectuelle</option>
+                        <option>Autre</option>
+                    </select>
+                </div>
+                <div class="cf-group">
+                    <label>Format souhaité</label>
+                    <select>
+                        <option>Présentiel (cabinet Paris 8e)</option>
+                        <option>Visioconférence</option>
+                        <option>Téléphone</option>
+                    </select>
+                </div>
+                <div class="cf-group">
+                    <label>Résumé confidentiel de votre situation</label>
+                    <textarea placeholder="Décrivez brièvement votre situation juridique. Ces informations restent strictement confidentielles." rows="4"></textarea>
+                </div>
+                <p class="cf-confidential">Vos données sont protégées et ne seront jamais transmises à des tiers.</p>
+                <button type="submit" class="cf-submit">Demander un rendez-vous →</button>
+            </form>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <div class="container">
+        <div class="footer-grid">
+            <div>
+                <div class="footer-logo">Maître Rousseau & Associés</div>
+                <p class="footer-tagline">Cabinet d'avocats pluridisciplinaire au barreau de Paris depuis 2001. Droit des affaires, droit de la famille, droit immobilier et droit du travail.</p>
+            </div>
+            <div class="f-col">
+                <div class="f-col-title">Domaines</div>
+                <ul>
+                    <li><a href="#">Droit des affaires</a></li>
+                    <li><a href="#">Droit de la famille</a></li>
+                    <li><a href="#">Droit immobilier</a></li>
+                    <li><a href="#">Droit du travail</a></li>
+                    <li><a href="#">Droit pénal</a></li>
+                </ul>
+            </div>
+            <div class="f-col">
+                <div class="f-col-title">Cabinet</div>
+                <ul>
+                    <li><a href="#">8 av. Montaigne, 75008 Paris</a></li>
+                    <li><a href="#">01 47 XX XX XX</a></li>
+                    <li><a href="#">Honoraires</a></li>
+                    <li><a href="#">Mentions légales</a></li>
+                    <li><a href="#">RGPD & Confidentialité</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span>© 2024 Cabinet Maître Rousseau & Associés — Société civile professionnelle d'avocats</span>
+            <span>Site réalisé par WebVitrine</span>
+        </div>
+    </div>
+</footer>
+
+<script>
+    document.getElementById('contactForm').addEventListener('submit', e => {
+        e.preventDefault();
+        const btn = e.target.querySelector('.cf-submit');
+        btn.textContent = '✓ Demande reçue — nous vous contactons dans les 24 heures';
+        btn.style.background = '#1a5c3a';
+        btn.disabled = true;
+    });
+</script>
+</body>
+</html>

@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>L'Atelier de Charlotte — Salon de Coiffure & Esthétique · Aix-en-Provence</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --cream: #fdf8f3;
+            --cream2: #f5ede4;
+            --rose: #c4826a;
+            --rose2: #b0705a;
+            --rose-light: #f2d2c4;
+            --dark: #2c1810;
+            --text: #3d2517;
+            --text-dim: #8b6355;
+            --text-muted: #b89080;
+            --border: rgba(196,130,106,0.2);
+            --white: #ffffff;
+        }
+
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Inter', sans-serif; background: var(--cream); color: var(--text); overflow-x: hidden; }
+        .container { max-width: 1100px; margin: 0 auto; padding: 0 28px; }
+
+        .demo-bar {
+            background: rgba(79,121,249,0.08); border-bottom: 1px solid rgba(79,121,249,0.2);
+            padding: 8px 28px; display: flex; align-items: center; justify-content: space-between;
+            font-size: 12px; color: #4f79f9;
+        }
+        .demo-bar a { color: #4f79f9; text-decoration: none; font-weight: 600; }
+
+        /* NAV */
+        nav {
+            background: var(--cream); border-bottom: 1px solid var(--border);
+            position: sticky; top: 0; z-index: 100;
+        }
+        nav .inner {
+            max-width: 1100px; margin: 0 auto; padding: 0 28px;
+            display: flex; align-items: center; justify-content: space-between; height: 68px;
+        }
+        .nav-logo {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 22px; font-weight: 600; color: var(--dark); text-decoration: none;
+        }
+        .nav-logo span { font-style: italic; color: var(--rose); }
+        .nav-links { display: flex; gap: 28px; list-style: none; }
+        .nav-links a { text-decoration: none; color: var(--text-dim); font-size: 13px; font-weight: 500; transition: color 0.2s; }
+        .nav-links a:hover { color: var(--rose); }
+        .nav-rdv {
+            background: var(--rose); color: white; text-decoration: none;
+            padding: 10px 22px; font-size: 13px; font-weight: 600;
+            transition: background 0.2s;
+        }
+        .nav-rdv:hover { background: var(--rose2); }
+
+        /* HERO */
+        .hero {
+            background: var(--cream2);
+            padding: 80px 0 0; overflow: hidden;
+        }
+        .hero .container { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: end; }
+        .hero-text { padding-bottom: 80px; }
+        .hero-eyebrow {
+            font-size: 11px; letter-spacing: 0.25em; text-transform: uppercase;
+            color: var(--rose); margin-bottom: 20px; display: block;
+        }
+        .hero h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(44px, 5vw, 68px); font-weight: 300;
+            line-height: 1.08; color: var(--dark); margin-bottom: 20px;
+        }
+        .hero h1 em { font-style: italic; color: var(--rose); }
+        .hero-desc { font-size: 15px; color: var(--text-dim); line-height: 1.8; margin-bottom: 36px; }
+        .hero-btns { display: flex; gap: 14px; flex-wrap: wrap; }
+        .btn-rose {
+            display: inline-block; background: var(--rose); color: white;
+            text-decoration: none; padding: 13px 28px; font-size: 13px; font-weight: 600;
+            transition: background 0.2s;
+        }
+        .btn-rose:hover { background: var(--rose2); }
+        .btn-rose-outline {
+            display: inline-block; border: 1.5px solid var(--rose); color: var(--rose);
+            text-decoration: none; padding: 12px 26px; font-size: 13px; font-weight: 600;
+            transition: all 0.2s;
+        }
+        .btn-rose-outline:hover { background: var(--rose-light); }
+        .hero-visual {
+            height: 520px; background: linear-gradient(160deg, #e8c4b0, #d4a090 50%, #c48870);
+            display: flex; align-items: center; justify-content: center;
+            position: relative; overflow: hidden;
+        }
+        .hero-visual-icon { font-size: 96px; opacity: 0.3; }
+        .hero-visual::before {
+            content: ''; position: absolute; top: -40px; right: -40px;
+            width: 200px; height: 200px; border-radius: 50%;
+            background: rgba(255,255,255,0.1);
+        }
+        .hero-visual-stats {
+            position: absolute; bottom: 28px; left: 28px;
+            background: rgba(255,255,255,0.92); padding: 16px 20px;
+            display: flex; gap: 24px;
+        }
+        .vs { display: flex; flex-direction: column; gap: 2px; }
+        .vs strong { font-size: 22px; font-weight: 800; color: var(--rose); }
+        .vs span { font-size: 11px; color: var(--text-muted); }
+
+        /* SHARED */
+        section { padding: 88px 0; }
+        .s-tag { font-size: 10px; letter-spacing: 0.28em; text-transform: uppercase; color: var(--rose); margin-bottom: 14px; display: block; }
+        .s-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(30px, 4.5vw, 50px); font-weight: 300; line-height: 1.1; margin-bottom: 14px;
+        }
+        .s-title em { font-style: italic; color: var(--rose); }
+        .s-desc { font-size: 15px; color: var(--text-dim); line-height: 1.78; }
+
+        /* SERVICES */
+        #services { background: var(--white); border-top: 1px solid var(--border); }
+        .services-tabs { display: flex; gap: 0; border-bottom: 1px solid var(--border); margin-bottom: 48px; }
+        .stab {
+            padding: 14px 28px; font-size: 13px; font-weight: 500;
+            color: var(--text-dim); cursor: pointer; background: transparent; border: none;
+            font-family: inherit; border-bottom: 2px solid transparent; margin-bottom: -1px;
+            transition: all 0.2s;
+        }
+        .stab.active { color: var(--rose); border-bottom-color: var(--rose); font-weight: 600; }
+        .stab:hover:not(.active) { color: var(--text); }
+        .service-section { display: none; }
+        .service-section.active { display: block; }
+        .prestation-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+        .presta-card {
+            background: var(--cream); border: 1px solid var(--border);
+            padding: 24px 20px; transition: all 0.25s;
+        }
+        .presta-card:hover { border-color: var(--rose); transform: translateY(-2px); }
+        .presta-name { font-size: 15px; font-weight: 700; margin-bottom: 6px; }
+        .presta-desc { font-size: 12px; color: var(--text-dim); line-height: 1.65; margin-bottom: 14px; }
+        .presta-price { font-family: 'Cormorant Garamond', serif; font-size: 22px; font-weight: 600; color: var(--rose); }
+        .presta-duration { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+
+        /* GALERIE */
+        #galerie { background: var(--cream2); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+        .galerie-header { text-align: center; margin-bottom: 48px; }
+        .galerie-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            grid-template-rows: repeat(2, 200px);
+            gap: 12px;
+        }
+        .galerie-item {
+            overflow: hidden;
+            display: flex; align-items: center; justify-content: center; font-size: 40px; opacity: 0.55;
+        }
+        .galerie-item:nth-child(1) { grid-column: 1/3; grid-row: 1/2; background: linear-gradient(135deg, #e8c4b0, #d4a090); }
+        .galerie-item:nth-child(2) { grid-column: 3/4; background: linear-gradient(135deg, #d4b0a0, #c4a090); }
+        .galerie-item:nth-child(3) { grid-column: 4/5; background: linear-gradient(135deg, #c4a090, #b49080); }
+        .galerie-item:nth-child(4) { grid-column: 1/2; grid-row: 2/3; background: linear-gradient(135deg, #f0d4c0, #e0c0a8); }
+        .galerie-item:nth-child(5) { grid-column: 2/4; grid-row: 2/3; background: linear-gradient(135deg, #dcc0ac, #c8a090); }
+        .galerie-item:nth-child(6) { grid-column: 4/5; grid-row: 2/3; background: linear-gradient(135deg, #e4c4b0, #d0b0a0); }
+
+        /* EQUIPE */
+        #equipe { background: var(--white); }
+        .equipe-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; margin-top: 48px; }
+        .stylist-card { text-align: center; }
+        .stylist-photo {
+            width: 140px; height: 140px; border-radius: 50%;
+            margin: 0 auto 18px;
+            display: flex; align-items: center; justify-content: center; font-size: 56px;
+            border: 2px solid var(--border);
+        }
+        .stylist-card:nth-child(1) .stylist-photo { background: linear-gradient(135deg, #e8c4b0, #d4a090); }
+        .stylist-card:nth-child(2) .stylist-photo { background: linear-gradient(135deg, #d4c4b8, #c4b0a4); }
+        .stylist-card:nth-child(3) .stylist-photo { background: linear-gradient(135deg, #f0d4c0, #dcc0a8); }
+        .stylist-name {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 20px; font-weight: 600; margin-bottom: 4px;
+        }
+        .stylist-role { font-size: 11px; color: var(--rose); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 12px; }
+        .stylist-bio { font-size: 13px; color: var(--text-dim); line-height: 1.7; margin-bottom: 14px; }
+        .stylist-spec {
+            display: inline-flex; flex-wrap: wrap; gap: 6px; justify-content: center;
+        }
+        .spec-tag {
+            background: var(--rose-light); color: var(--rose2);
+            padding: 4px 10px; font-size: 11px; font-weight: 500;
+        }
+
+        /* AVIS */
+        #avis { background: var(--cream2); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+        .avis-global { display: flex; align-items: center; gap: 20px; margin-bottom: 48px; }
+        .avis-num { font-family: 'Cormorant Garamond', serif; font-size: 64px; color: var(--rose); line-height: 1; }
+        .avis-stars { font-size: 20px; color: #d4a030; margin-bottom: 4px; }
+        .avis-count { font-size: 13px; color: var(--text-muted); }
+        .avis-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+        .avis-card { background: var(--white); border: 1px solid var(--border); padding: 22px; }
+        .a-stars { color: #d4a030; font-size: 13px; margin-bottom: 10px; }
+        .a-text { font-size: 13px; color: var(--text-dim); line-height: 1.72; margin-bottom: 16px; font-style: italic; }
+        .a-name { font-size: 13px; font-weight: 600; }
+        .a-service { font-size: 11px; color: var(--text-muted); }
+
+        /* RDV */
+        #rdv { background: var(--white); }
+        .rdv-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; margin-top: 48px; }
+        .rdv-info { }
+        .rdv-info p { font-size: 14px; color: var(--text-dim); line-height: 1.78; margin-bottom: 28px; }
+        .hours-table { border-top: 1px solid var(--border); }
+        .h-row {
+            display: flex; justify-content: space-between;
+            padding: 11px 0; border-bottom: 1px solid var(--border);
+            font-size: 13px;
+        }
+        .h-day { color: var(--text-dim); }
+        .h-time { font-weight: 600; }
+        .h-closed { color: var(--text-muted); }
+        .rdv-addr { margin-top: 24px; font-size: 13px; color: var(--text-dim); line-height: 1.9; }
+        .rdv-form { display: flex; flex-direction: column; gap: 14px; }
+        .rf-group { display: flex; flex-direction: column; gap: 5px; }
+        .rf-group label { font-size: 11px; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.08em; }
+        .rf-group input, .rf-group select, .rf-group textarea {
+            border: 1.5px solid var(--border); background: var(--cream);
+            padding: 11px 14px; font-size: 14px; font-family: inherit;
+            color: var(--text); outline: none; transition: border-color 0.2s;
+        }
+        .rf-group input:focus, .rf-group select:focus { border-color: var(--rose); }
+        .rf-group select option { background: var(--cream); }
+        .rf-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+        .rf-submit {
+            background: var(--rose); color: white; border: none;
+            padding: 14px 28px; font-size: 13px; font-weight: 700;
+            cursor: pointer; transition: background 0.2s; font-family: inherit; letter-spacing: 0.05em;
+        }
+        .rf-submit:hover { background: var(--rose2); }
+
+        /* FOOTER */
+        footer { background: var(--dark); padding: 52px 0 32px; color: rgba(255,255,255,0.7); }
+        .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 48px; margin-bottom: 40px; }
+        .footer-logo { font-family: 'Cormorant Garamond', serif; font-size: 24px; color: #e8c4b0; margin-bottom: 12px; }
+        .footer-logo em { font-style: italic; color: var(--rose); }
+        .footer-tagline { font-size: 13px; line-height: 1.75; }
+        .f-col-title { font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(255,255,255,0.35); margin-bottom: 16px; }
+        .f-col ul { list-style: none; display: flex; flex-direction: column; gap: 9px; }
+        .f-col a { font-size: 13px; color: rgba(255,255,255,0.5); text-decoration: none; transition: color 0.2s; }
+        .f-col a:hover { color: #e8c4b0; }
+        .footer-bottom { border-top: 1px solid rgba(255,255,255,0.08); padding-top: 24px; display: flex; justify-content: space-between; font-size: 12px; color: rgba(255,255,255,0.25); }
+
+        @media (max-width: 900px) {
+            .hero .container, .rdv-grid, .footer-grid { grid-template-columns: 1fr; gap: 36px; }
+            .hero-visual { height: 300px; }
+            .equipe-grid, .avis-grid { grid-template-columns: 1fr 1fr; }
+            .prestation-grid { grid-template-columns: 1fr 1fr; }
+            .galerie-grid { grid-template-columns: repeat(2, 1fr); grid-template-rows: unset; }
+            .galerie-item { grid-column: auto !important; grid-row: auto !important; }
+            .nav-links, .nav-rdv { display: none; }
+        }
+        @media (max-width: 560px) {
+            .equipe-grid, .avis-grid, .prestation-grid { grid-template-columns: 1fr; }
+            .rf-row { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="demo-bar">
+    <span>✦ Site exemple — Secteur Beauté & Bien-être</span>
+    <a href="index.html">← Retour au portfolio</a>
+</div>
+
+<nav>
+    <div class="inner">
+        <a href="#" class="nav-logo">L'Atelier <span>de Charlotte</span></a>
+        <ul class="nav-links">
+            <li><a href="#services">Services</a></li>
+            <li><a href="#galerie">Galerie</a></li>
+            <li><a href="#equipe">L'équipe</a></li>
+            <li><a href="#avis">Avis</a></li>
+            <li><a href="#rdv">Réservation</a></li>
+        </ul>
+        <a href="#rdv" class="nav-rdv">Réserver</a>
+    </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+    <div class="container">
+        <div class="hero-text">
+            <span class="hero-eyebrow">Salon de Coiffure & Esthétique · Aix-en-Provence</span>
+            <h1>Prenez soin<br>de <em>vous</em> comme<br>vous le méritez</h1>
+            <p class="hero-desc">L'Atelier de Charlotte est un espace dédié à votre beauté et à votre bien-être, au cœur du Cours Mirabeau. Coiffure, soin du visage, épilation et onglerie dans un cadre chaleureux et raffiné.</p>
+            <div class="hero-btns">
+                <a href="#rdv" class="btn-rose">Prendre rendez-vous</a>
+                <a href="#services" class="btn-rose-outline">Découvrir nos soins</a>
+            </div>
+        </div>
+        <div class="hero-visual">
+            <div class="hero-visual-icon">💆</div>
+            <div class="hero-visual-stats">
+                <div class="vs"><strong>8 ans</strong><span>d'existence</span></div>
+                <div class="vs"><strong>4.9 ★</strong><span>sur Google</span></div>
+                <div class="vs"><strong>+2 000</strong><span>clientes fidèles</span></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+    <div class="container">
+        <span class="s-tag">Nos prestations</span>
+        <h2 class="s-title">Tout pour vous <em>sublimer</em></h2>
+        <div class="services-tabs" role="tablist">
+            <button class="stab active" onclick="showTab('coiffure', this)">Coiffure</button>
+            <button class="stab" onclick="showTab('visage', this)">Soins visage</button>
+            <button class="stab" onclick="showTab('corps', this)">Corps & Épilation</button>
+            <button class="stab" onclick="showTab('ongles', this)">Onglerie</button>
+        </div>
+
+        <div id="tab-coiffure" class="service-section active">
+            <div class="prestation-grid">
+                <div class="presta-card">
+                    <div class="presta-name">Coupe + brushing femme</div>
+                    <p class="presta-desc">Consultation, shampoing, coupe adaptée à votre morphologie et finitions brushing longue durée.</p>
+                    <div class="presta-price">55 €</div>
+                    <div class="presta-duration">⏱ 1h15</div>
+                </div>
+                <div class="presta-card">
+                    <div class="presta-name">Couleur + mèches</div>
+                    <p class="presta-desc">Coloration complète ou balayage, pose, développement et brushing de finition.</p>
+                    <div class="presta-price">à partir de 95 €</div>
+                    <div class="presta-duration">⏱ 2h30 à 3h</div>
+                </div>
+                <div class="presta-card">
+                    <div class="presta-name">Kératine & Lissage</div>
+                    <p class="presta-desc">Traitement lissant longue durée, élimination du frisottis. Résultat naturel jusqu'à 3 mois.</p>
+                    <div class="presta-price">à partir de 150 €</div>
+                    <div class="presta-duration">⏱ 3h</div>
+                </div>
+                <div class="presta-card">
+                    <div class="presta-name">Chignon & Coiffure de mariée</div>
+                    <p class="presta-desc">Coiffure événementielle sur devis. Essai inclus pour les mariées.</p>
+                    <div class="presta-price">à partir de 120 €</div>
+                    <div class="presta-duration">⏱ 2h</div>
+                </div>
+                <div class="presta-card">
+                    <div class="presta-name">Coupe homme</div>
+                    <p class="presta-desc">Shampoing, coupe ciseau ou dégradé, finitions. Rasage optionnel à la serviette chaude.</p>
+                    <div class="presta-price">28 €</div>
+                    <div class="presta-duration">⏱ 45 min</div>
+                </div>
+                <div class="presta-card">
+                    <div class="presta-name">Soin capillaire intensif</div>
+                    <p class="presta-desc">Masque nourrissant, protéine ou kératine légère. Cheveux secs, abîmés ou colorés.</p>
+                    <div class="presta-price">25 €</div>
+                    <div class="presta-duration">⏱ 30 min</div>
+                </div>
+            </div>
+        </div>
+
+        <div id="tab-visage" class="service-section">
+            <div class="prestation-grid">
+                <div class="presta-card">
+                    <div class="presta-name">Soin visage hydratant</div>
+                    <p class="presta-desc">Nettoyage en profondeur, exfoliation douce, masque hydratant et massage de la face.</p>
+                    <div class="presta-price">65 €</div>
+                    <div class="presta-duration">⏱ 1h</div>
+                </div>
+                <div class="presta-card">
+                    <div class="presta-name">Soin anti-âge lifting</div>
+                    <p class="presta-desc">Protocole premium avec techniques de massage liftant, sérum et masque raffermissant.</p>
+                    <div class="presta-price">95 €</div>
+                    <div class="presta-duration">⏱ 1h30</div>
+                </div>
+                <div class="presta-card">
+                    <div class="presta-name">Épilation sourcils & lèvres</div>
+                    <p class="presta-desc">Mise en forme précise des sourcils, épilation à la cire ou au fil. Effet regard ouvert garanti.</p>
+                    <div class="presta-price">18 €</div>
+                    <div class="presta-duration">⏱ 20 min</div>
+                </div>
+            </div>
+        </div>
+
+        <div id="tab-corps" class="service-section">
+            <div class="prestation-grid">
+                <div class="presta-card">
+                    <div class="presta-name">Épilation jambes complètes</div>
+                    <p class="presta-desc">À la cire chaude ou tiède. Finition demi-mollet ou jambes entières disponibles.</p>
+                    <div class="presta-price">42 €</div>
+                    <div class="presta-duration">⏱ 45 min</div>
+                </div>
+                <div class="presta-card">
+                    <div class="presta-name">Épilation maillot intégral</div>
+                    <p class="presta-desc">Épilation à la cire chaude, résultat parfait et durable jusqu'à 4 semaines.</p>
+                    <div class="presta-price">38 €</div>
+                    <div class="presta-duration">⏱ 30 min</div>
+                </div>
+                <div class="presta-card">
+                    <div class="presta-name">Gommage & enveloppement corps</div>
+                    <p class="presta-desc">Exfoliation intégrale, enveloppement au beurre de karité ou à l'argile, rinçage et hydratation.</p>
+                    <div class="presta-price">75 €</div>
+                    <div class="presta-duration">⏱ 1h</div>
+                </div>
+            </div>
+        </div>
+
+        <div id="tab-ongles" class="service-section">
+            <div class="prestation-grid">
+                <div class="presta-card">
+                    <div class="presta-name">Pose gel couleur</div>
+                    <p class="presta-desc">Pose ou remplissage gel couleur sur ongles naturels ou en extension. Finitions nettes et durables.</p>
+                    <div class="presta-price">55 €</div>
+                    <div class="presta-duration">⏱ 1h30</div>
+                </div>
+                <div class="presta-card">
+                    <div class="presta-name">Manucure classique</div>
+                    <p class="presta-desc">Bain, lime et repousse des cuticules, vernis semi-permanent au choix parmi 150 teintes.</p>
+                    <div class="presta-price">32 €</div>
+                    <div class="presta-duration">⏱ 45 min</div>
+                </div>
+                <div class="presta-card">
+                    <div class="presta-name">Baby-boomer & Nail Art</div>
+                    <p class="presta-desc">Techniques décoratives sur mesure : dégradés, stamping, chrome et designs personnalisés.</p>
+                    <div class="presta-price">à partir de 65 €</div>
+                    <div class="presta-duration">⏱ 2h</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- GALERIE -->
+<section id="galerie">
+    <div class="container">
+        <div class="galerie-header">
+            <span class="s-tag">Notre univers</span>
+            <h2 class="s-title">L'<em>Atelier</em> en images</h2>
+        </div>
+        <div class="galerie-grid">
+            <div class="galerie-item">💇</div>
+            <div class="galerie-item">✂️</div>
+            <div class="galerie-item">💅</div>
+            <div class="galerie-item">🌸</div>
+            <div class="galerie-item">💆</div>
+            <div class="galerie-item">✨</div>
+        </div>
+    </div>
+</section>
+
+<!-- EQUIPE -->
+<section id="equipe">
+    <div class="container">
+        <span class="s-tag">Notre équipe</span>
+        <h2 class="s-title">Des artistes à <em>votre service</em></h2>
+        <div class="equipe-grid">
+            <div class="stylist-card">
+                <div class="stylist-photo">👩</div>
+                <div class="stylist-name">Charlotte Mercier</div>
+                <div class="stylist-role">Fondatrice & Styliste senior</div>
+                <p class="stylist-bio">Formée à Paris et à Londres, Charlotte a ouvert son salon en 2016 après 10 ans en grandes maisons de coiffure. Sa passion : les colorations naturelles et les coupes texturées.</p>
+                <div class="stylist-spec">
+                    <span class="spec-tag">Coloration</span>
+                    <span class="spec-tag">Coupes créatives</span>
+                    <span class="spec-tag">Kératine</span>
+                </div>
+            </div>
+            <div class="stylist-card">
+                <div class="stylist-photo">👩</div>
+                <div class="stylist-name">Lucie Bernard</div>
+                <div class="stylist-role">Esthéticienne & Onglière</div>
+                <p class="stylist-bio">Spécialiste des soins du visage et de l'onglerie créative. Certifiée en soins anti-âge et en gel & résine. Ses nail-arts sont reconnaissables entre mille.</p>
+                <div class="stylist-spec">
+                    <span class="spec-tag">Soins visage</span>
+                    <span class="spec-tag">Gel couleur</span>
+                    <span class="spec-tag">Nail Art</span>
+                </div>
+            </div>
+            <div class="stylist-card">
+                <div class="stylist-photo">👩</div>
+                <div class="stylist-name">Amina Rousseau</div>
+                <div class="stylist-role">Styliste & Épilateur</div>
+                <p class="stylist-bio">Experte en épilation à la cire et au fil, maîtrise du balayage et des techniques de coloration végétale. Douceur et précision sont ses maîtres-mots.</p>
+                <div class="stylist-spec">
+                    <span class="spec-tag">Épilation</span>
+                    <span class="spec-tag">Balayage</span>
+                    <span class="spec-tag">Coloration végétale</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- AVIS -->
+<section id="avis">
+    <div class="container">
+        <span class="s-tag">Avis clientes</span>
+        <h2 class="s-title">Ce qu'elles disent <em>de nous</em></h2>
+        <div class="avis-global">
+            <div class="avis-num">4.9</div>
+            <div>
+                <div class="avis-stars">★★★★★</div>
+                <div style="font-size:14px; font-weight:600; color: var(--text); margin-bottom:3px;">Excellent</div>
+                <div class="avis-count">Basé sur 184 avis Google</div>
+            </div>
+        </div>
+        <div class="avis-grid">
+            <div class="avis-card">
+                <div class="a-stars">★★★★★</div>
+                <p class="a-text">« Charlotte a réussi ce que personne n'avait réussi avant : trouver LA coupe qui me va vraiment. Je sors toujours avec le sourire. L'ambiance du salon est chaleureuse et on ne se sent jamais pressée. »</p>
+                <div class="a-name">Émilie R.</div>
+                <div class="a-service">Coupe + balayage</div>
+            </div>
+            <div class="avis-card">
+                <div class="a-stars">★★★★★</div>
+                <p class="a-text">« Soin du visage extraordinaire avec Lucie. Ma peau n'a jamais été aussi belle. Le cadre est superbe, on s'y sent vraiment chouchoutée. Je reviendrai sans aucun doute chaque mois ! »</p>
+                <div class="a-name">Valérie D.</div>
+                <div class="a-service">Soin visage anti-âge</div>
+            </div>
+            <div class="avis-card">
+                <div class="a-stars">★★★★★</div>
+                <p class="a-text">« Pose de gel pour mon mariage. Amina a été d'une patience et d'une dextérité remarquables. Le résultat était parfait et les ongles ont tenu tout le voyage de noces. Merci mille fois ! »</p>
+                <div class="a-name">Laura M.</div>
+                <div class="a-service">Onglerie — Mariage</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- RDV -->
+<section id="rdv">
+    <div class="container">
+        <span class="s-tag">Réservation</span>
+        <h2 class="s-title">Réservez votre moment <em>de beauté</em></h2>
+        <div class="rdv-grid">
+            <div class="rdv-info">
+                <p>Réservez en ligne ou contactez-nous directement par téléphone. Nous vous rappelons pour confirmer votre créneau dans les 2 heures.</p>
+                <div class="hours-table">
+                    <div class="h-row"><span class="h-day">Lundi</span><span class="h-closed">Fermé</span></div>
+                    <div class="h-row"><span class="h-day">Mardi – Vendredi</span><span class="h-time">9h – 19h</span></div>
+                    <div class="h-row"><span class="h-day">Samedi</span><span class="h-time">9h – 17h</span></div>
+                    <div class="h-row"><span class="h-day">Dimanche</span><span class="h-closed">Fermé</span></div>
+                </div>
+                <div class="rdv-addr">
+                    📍 24 Cours Mirabeau, 13100 Aix-en-Provence<br>
+                    📞 04 42 XX XX XX<br>
+                    📧 contact@latelier-charlotte.fr<br>
+                    🅿️ Parking à 200 m (Kléber)
+                </div>
+            </div>
+            <form class="rdv-form" id="rdvForm">
+                <div class="rf-row">
+                    <div class="rf-group">
+                        <label>Prénom</label>
+                        <input type="text" placeholder="Marie" required>
+                    </div>
+                    <div class="rf-group">
+                        <label>Nom</label>
+                        <input type="text" placeholder="Dupont" required>
+                    </div>
+                </div>
+                <div class="rf-group">
+                    <label>Téléphone</label>
+                    <input type="tel" placeholder="06 XX XX XX XX" required>
+                </div>
+                <div class="rf-group">
+                    <label>Prestation souhaitée</label>
+                    <select>
+                        <option>Coupe + brushing</option>
+                        <option>Coloration / balayage</option>
+                        <option>Kératine</option>
+                        <option>Soin visage</option>
+                        <option>Épilation</option>
+                        <option>Pose d'ongles</option>
+                        <option>Autre</option>
+                    </select>
+                </div>
+                <div class="rf-group">
+                    <label>Styliste souhaitée</label>
+                    <select>
+                        <option>Charlotte (coiffure)</option>
+                        <option>Lucie (esthétique & ongles)</option>
+                        <option>Amina (coiffure & épilation)</option>
+                        <option>Sans préférence</option>
+                    </select>
+                </div>
+                <div class="rf-row">
+                    <div class="rf-group">
+                        <label>Date souhaitée</label>
+                        <input type="date">
+                    </div>
+                    <div class="rf-group">
+                        <label>Créneau préféré</label>
+                        <select>
+                            <option>Matin (9h – 12h)</option>
+                            <option>Après-midi (14h – 17h)</option>
+                            <option>Fin de journée (17h – 19h)</option>
+                        </select>
+                    </div>
+                </div>
+                <button type="submit" class="rf-submit">Envoyer ma demande →</button>
+            </form>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <div class="container">
+        <div class="footer-grid">
+            <div>
+                <div class="footer-logo">L'Atelier <em>de Charlotte</em></div>
+                <p class="footer-tagline">Salon de coiffure & esthétique au cœur d'Aix-en-Provence. Un espace dédié à votre beauté, à votre bien-être et à votre sérénité.</p>
+            </div>
+            <div class="f-col">
+                <div class="f-col-title">Prestations</div>
+                <ul>
+                    <li><a href="#">Coiffure</a></li>
+                    <li><a href="#">Soins visage</a></li>
+                    <li><a href="#">Épilation</a></li>
+                    <li><a href="#">Onglerie</a></li>
+                </ul>
+            </div>
+            <div class="f-col">
+                <div class="f-col-title">Infos</div>
+                <ul>
+                    <li><a href="#">24 Cours Mirabeau</a></li>
+                    <li><a href="#">13100 Aix-en-Provence</a></li>
+                    <li><a href="#">04 42 XX XX XX</a></li>
+                    <li><a href="#">Mentions légales</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span>© 2024 L'Atelier de Charlotte — Tous droits réservés</span>
+            <span>Site réalisé par WebVitrine</span>
+        </div>
+    </div>
+</footer>
+
+<script>
+    function showTab(id, btn) {
+        document.querySelectorAll('.service-section').forEach(s => s.classList.remove('active'));
+        document.querySelectorAll('.stab').forEach(t => t.classList.remove('active'));
+        document.getElementById('tab-' + id).classList.add('active');
+        btn.classList.add('active');
+    }
+    document.getElementById('rdvForm').addEventListener('submit', e => {
+        e.preventDefault();
+        const btn = e.target.querySelector('.rf-submit');
+        btn.textContent = '✓ Demande envoyée — nous vous rappelons sous 2 heures';
+        btn.style.background = '#6b8e4e';
+        btn.disabled = true;
+    });
+</script>
+</body>
+</html>

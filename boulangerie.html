@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Boulangerie-Pâtisserie Fontaine — Strasbourg</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --amber: #92400e;
+            --amber2: #78350f;
+            --amber-light: #b45309;
+            --amber-pale: #fef3c7;
+            --amber-mid: #fde68a;
+            --cream: #fffbf0;
+            --cream2: #fef8e8;
+            --dark: #1c0f00;
+            --text: #1c1309;
+            --text-dim: #57422e;
+            --text-muted: #9a7d60;
+            --border: rgba(146,64,14,0.15);
+            --border2: rgba(146,64,14,0.25);
+        }
+
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Inter', sans-serif; background: var(--cream); color: var(--text); overflow-x: hidden; }
+        .container { max-width: 1100px; margin: 0 auto; padding: 0 28px; }
+
+        .demo-bar {
+            background: rgba(79,121,249,0.08); border-bottom: 1px solid rgba(79,121,249,0.2);
+            padding: 8px 28px; display: flex; align-items: center; justify-content: space-between;
+            font-size: 12px; color: #4f79f9;
+        }
+        .demo-bar a { color: #4f79f9; text-decoration: none; font-weight: 600; }
+
+        /* ANNONCE BANNER */
+        .annonce {
+            background: var(--amber); color: white;
+            text-align: center; padding: 10px 28px;
+            font-size: 13px; font-weight: 500;
+        }
+        .annonce strong { font-weight: 700; }
+
+        /* NAV */
+        nav {
+            background: var(--cream); border-bottom: 1px solid var(--border2);
+            position: sticky; top: 0; z-index: 100;
+        }
+        nav .inner {
+            max-width: 1100px; margin: 0 auto; padding: 0 28px;
+            display: flex; align-items: center; justify-content: space-between; height: 70px;
+        }
+        .nav-logo {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 22px; font-weight: 700; color: var(--amber); text-decoration: none;
+            line-height: 1.1;
+        }
+        .nav-logo span { display: block; font-size: 12px; font-weight: 300; font-style: italic; color: var(--text-muted); }
+        .nav-links { display: flex; gap: 24px; list-style: none; }
+        .nav-links a { text-decoration: none; color: var(--text-dim); font-size: 13px; font-weight: 500; transition: color 0.2s; }
+        .nav-links a:hover { color: var(--amber); }
+        .nav-commande {
+            background: var(--amber); color: white; text-decoration: none;
+            padding: 10px 20px; font-size: 13px; font-weight: 700; transition: background 0.2s;
+        }
+        .nav-commande:hover { background: var(--amber2); }
+
+        /* HERO */
+        .hero {
+            background: var(--cream2);
+            padding: 0; position: relative; overflow: hidden;
+            border-bottom: 1px solid var(--border);
+        }
+        .hero .container { display: grid; grid-template-columns: 1fr 1fr; min-height: 520px; }
+        .hero-text {
+            padding: 80px 48px 80px 0;
+            display: flex; flex-direction: column; justify-content: center;
+        }
+        .hero-tag {
+            font-size: 10px; letter-spacing: 0.3em; text-transform: uppercase;
+            color: var(--amber-light); margin-bottom: 20px; display: flex; align-items: center; gap: 10px;
+        }
+        .hero-tag::before { content: ''; width: 24px; height: 1px; background: var(--amber-light); }
+        .hero h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(40px, 5vw, 64px); font-weight: 300; line-height: 1.08;
+            color: var(--dark); margin-bottom: 18px;
+        }
+        .hero h1 em { font-style: italic; color: var(--amber); }
+        .hero-desc { font-size: 15px; color: var(--text-dim); line-height: 1.8; margin-bottom: 32px; }
+        .hero-btns { display: flex; gap: 12px; flex-wrap: wrap; }
+        .btn-amber {
+            display: inline-block; background: var(--amber); color: white;
+            text-decoration: none; padding: 13px 26px; font-size: 13px; font-weight: 700; transition: background 0.2s;
+        }
+        .btn-amber:hover { background: var(--amber2); }
+        .btn-amber-outline {
+            display: inline-block; border: 1.5px solid var(--amber); color: var(--amber);
+            text-decoration: none; padding: 12px 24px; font-size: 13px; font-weight: 600; transition: all 0.2s;
+        }
+        .btn-amber-outline:hover { background: var(--amber-pale); }
+        .hero-visual {
+            background: linear-gradient(160deg, #f5d990, #e8b84a 40%, #d49a2a);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 96px; position: relative; overflow: hidden;
+        }
+        .hero-visual::before {
+            content: ''; position: absolute; top: -30px; left: -30px;
+            width: 160px; height: 160px; border-radius: 50%; background: rgba(255,255,255,0.12);
+        }
+        .hero-visual::after {
+            content: ''; position: absolute; bottom: -20px; right: -20px;
+            width: 100px; height: 100px; border-radius: 50%; background: rgba(255,255,255,0.08);
+        }
+        .hero-badges {
+            position: absolute; bottom: 24px; left: 24px;
+            display: flex; flex-direction: column; gap: 8px;
+        }
+        .hb {
+            background: rgba(255,255,255,0.92); padding: 7px 14px;
+            font-size: 11px; font-weight: 700; color: var(--amber); display: flex; align-items: center; gap: 6px;
+        }
+
+        /* SHARED */
+        section { padding: 88px 0; }
+        .s-tag { font-size: 10px; letter-spacing: 0.3em; text-transform: uppercase; color: var(--amber-light); margin-bottom: 14px; display: block; }
+        .s-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(30px, 4.5vw, 50px); font-weight: 300; line-height: 1.1; margin-bottom: 14px;
+        }
+        .s-title em { font-style: italic; color: var(--amber); }
+        .s-desc { font-size: 15px; color: var(--text-dim); line-height: 1.78; }
+
+        /* PRODUITS */
+        #produits { background: var(--cream); }
+        .produits-tabs { display: flex; gap: 0; border-bottom: 1px solid var(--border); margin-bottom: 48px; }
+        .ptab {
+            padding: 12px 24px; font-size: 13px; font-weight: 500; color: var(--text-dim);
+            background: none; border: none; cursor: pointer; font-family: inherit;
+            border-bottom: 2px solid transparent; margin-bottom: -1px; transition: all 0.2s;
+        }
+        .ptab.active { color: var(--amber); border-bottom-color: var(--amber); font-weight: 700; }
+        .ptab:hover:not(.active) { color: var(--text); }
+        .produit-section { display: none; }
+        .produit-section.active { display: block; }
+        .produits-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+        .produit-card {
+            background: var(--cream2); border: 1px solid var(--border);
+            overflow: hidden; transition: all 0.25s;
+        }
+        .produit-card:hover { transform: translateY(-3px); box-shadow: 0 10px 28px rgba(146,64,14,0.1); border-color: var(--border2); }
+        .produit-img {
+            height: 150px; display: flex; align-items: center; justify-content: center; font-size: 52px;
+        }
+        .produit-card:nth-child(1) .produit-img { background: linear-gradient(135deg, #fef0b0, #fce080); }
+        .produit-card:nth-child(2) .produit-img { background: linear-gradient(135deg, #fde8c0, #f8d090); }
+        .produit-card:nth-child(3) .produit-img { background: linear-gradient(135deg, #fce8e0, #f8d0b0); }
+        .produit-card:nth-child(4) .produit-img { background: linear-gradient(135deg, #f0ead0, #e4dc98); }
+        .produit-card:nth-child(5) .produit-img { background: linear-gradient(135deg, #fde0c0, #f8c890); }
+        .produit-card:nth-child(6) .produit-img { background: linear-gradient(135deg, #fcf0a0, #f8e060); }
+        .produit-card:nth-child(7) .produit-img { background: linear-gradient(135deg, #f4e8d0, #e8d8b0); }
+        .produit-card:nth-child(8) .produit-img { background: linear-gradient(135deg, #fce0e0, #f8c8c0); }
+        .produit-info { padding: 16px; }
+        .produit-name { font-family: 'Cormorant Garamond', serif; font-size: 18px; font-weight: 600; margin-bottom: 4px; }
+        .produit-desc { font-size: 12px; color: var(--text-muted); line-height: 1.6; margin-bottom: 10px; }
+        .produit-price { font-size: 16px; font-weight: 700; color: var(--amber); }
+
+        /* HISTOIRE */
+        #histoire {
+            background: var(--amber);
+            color: white;
+        }
+        .histoire-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: center; }
+        .histoire-text { }
+        #histoire .s-tag { color: rgba(255,255,255,0.55); }
+        #histoire .s-title { color: white; }
+        #histoire .s-title em { color: var(--amber-mid); }
+        #histoire .s-desc { color: rgba(255,255,255,0.7); margin-bottom: 28px; }
+        .histoire-values { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 32px; }
+        .hv {
+            background: rgba(255,255,255,0.08); padding: 18px 16px;
+            border: 1px solid rgba(255,255,255,0.12);
+        }
+        .hv-num { font-family: 'Cormorant Garamond', serif; font-size: 36px; color: var(--amber-mid); line-height: 1; margin-bottom: 4px; }
+        .hv-label { font-size: 12px; color: rgba(255,255,255,0.6); }
+        .histoire-visual {
+            height: 420px; background: rgba(0,0,0,0.2);
+            display: flex; align-items: center; justify-content: center; font-size: 80px;
+            position: relative; border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        /* GALERIE */
+        #galerie { background: var(--cream2); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+        .galerie-header { text-align: center; margin-bottom: 48px; }
+        .galerie-grid {
+            display: grid; grid-template-columns: repeat(4, 1fr); grid-template-rows: 200px 200px; gap: 10px;
+        }
+        .galerie-item { display: flex; align-items: center; justify-content: center; font-size: 44px; opacity: 0.6; }
+        .galerie-item:nth-child(1) { grid-column: 1/3; background: linear-gradient(135deg, #fce880, #f8c840); }
+        .galerie-item:nth-child(2) { background: linear-gradient(135deg, #fce0b8, #f8c898); }
+        .galerie-item:nth-child(3) { background: linear-gradient(135deg, #f8e8c0, #f0d090); }
+        .galerie-item:nth-child(4) { background: linear-gradient(135deg, #f4e8d0, #e8d898); }
+        .galerie-item:nth-child(5) { grid-column: 2/4; background: linear-gradient(135deg, #fce0c0, #f8c888); }
+        .galerie-item:nth-child(6) { background: linear-gradient(135deg, #fcf0a8, #f8e068); }
+
+        /* CLICK & COLLECT */
+        #clickcollect { background: var(--cream); }
+        .cc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; margin-top: 48px; }
+        .cc-info { }
+        .cc-info p { font-size: 14px; color: var(--text-dim); line-height: 1.8; margin-bottom: 28px; }
+        .cc-steps { display: flex; flex-direction: column; gap: 16px; }
+        .cc-step { display: flex; align-items: flex-start; gap: 14px; }
+        .cc-num {
+            width: 36px; height: 36px; background: var(--amber-pale); border: 1.5px solid var(--border2);
+            border-radius: 50%; display: flex; align-items: center; justify-content: center;
+            font-size: 14px; font-weight: 700; color: var(--amber); flex-shrink: 0;
+        }
+        .cc-step-title { font-size: 14px; font-weight: 700; margin-bottom: 3px; }
+        .cc-step-desc { font-size: 13px; color: var(--text-dim); line-height: 1.65; }
+        .cc-form { display: flex; flex-direction: column; gap: 14px; background: var(--cream2); border: 1px solid var(--border); padding: 32px; }
+        .cc-form-title { font-family: 'Cormorant Garamond', serif; font-size: 24px; margin-bottom: 8px; }
+        .cf-group { display: flex; flex-direction: column; gap: 5px; }
+        .cf-group label { font-size: 11px; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.08em; }
+        .cf-group input, .cf-group select, .cf-group textarea {
+            border: 1.5px solid var(--border); background: var(--cream);
+            padding: 11px 14px; font-size: 14px; font-family: inherit;
+            color: var(--text); outline: none; transition: border-color 0.2s;
+        }
+        .cf-group input:focus, .cf-group select:focus { border-color: var(--amber); }
+        .cf-group select option { background: var(--cream); }
+        .cf-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+        .cf-submit {
+            background: var(--amber); color: white; border: none;
+            padding: 14px; font-size: 13px; font-weight: 700;
+            cursor: pointer; transition: background 0.2s; font-family: inherit; letter-spacing: 0.04em;
+        }
+        .cf-submit:hover { background: var(--amber2); }
+
+        /* HORAIRES */
+        #infos { background: var(--cream2); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+        .infos-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 32px; margin-top: 48px; }
+        .info-block { padding: 28px 24px; background: var(--cream); border: 1px solid var(--border); }
+        .info-ico { font-size: 28px; margin-bottom: 14px; }
+        .info-title { font-size: 15px; font-weight: 700; margin-bottom: 12px; color: var(--dark); }
+        .info-content { font-size: 13px; color: var(--text-dim); line-height: 1.9; }
+        .info-content .closed { color: var(--text-muted); }
+
+        /* AVIS */
+        #avis { background: var(--cream); }
+        .avis-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 48px; }
+        .avis-card { background: var(--cream2); border: 1px solid var(--border); padding: 22px; }
+        .a-stars { color: #c8931a; font-size: 14px; margin-bottom: 10px; }
+        .a-text { font-family: 'Cormorant Garamond', serif; font-size: 17px; font-style: italic; color: var(--dark); line-height: 1.65; margin-bottom: 16px; font-weight: 300; }
+        .a-name { font-size: 13px; font-weight: 600; }
+        .a-detail { font-size: 11px; color: var(--text-muted); }
+
+        /* FOOTER */
+        footer { background: var(--dark); padding: 52px 0 28px; color: rgba(255,255,255,0.7); }
+        .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 48px; margin-bottom: 40px; }
+        .footer-logo { font-family: 'Cormorant Garamond', serif; font-size: 24px; color: var(--amber-mid); margin-bottom: 10px; }
+        .footer-tagline { font-size: 13px; color: rgba(255,255,255,0.4); line-height: 1.75; }
+        .f-col-title { font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(255,255,255,0.3); margin-bottom: 16px; }
+        .f-col ul { list-style: none; display: flex; flex-direction: column; gap: 9px; }
+        .f-col a { font-size: 13px; color: rgba(255,255,255,0.5); text-decoration: none; transition: color 0.2s; }
+        .f-col a:hover { color: var(--amber-mid); }
+        .footer-bottom { border-top: 1px solid rgba(255,255,255,0.08); padding-top: 24px; display: flex; justify-content: space-between; font-size: 12px; color: rgba(255,255,255,0.25); flex-wrap: wrap; gap: 8px; }
+
+        @media (max-width: 900px) {
+            .hero .container, .histoire-grid, .cc-grid, .footer-grid { grid-template-columns: 1fr; gap: 36px; }
+            .hero-visual { height: 260px; }
+            .produits-grid { grid-template-columns: 1fr 1fr; }
+            .infos-grid { grid-template-columns: 1fr 1fr; }
+            .avis-grid { grid-template-columns: 1fr 1fr; }
+            .galerie-grid { grid-template-columns: 1fr 1fr; grid-template-rows: unset; }
+            .galerie-item { grid-column: auto !important; grid-row: auto !important; }
+            .histoire-values { grid-template-columns: 1fr 1fr; }
+            .nav-links, .nav-commande { display: none; }
+        }
+        @media (max-width: 600px) {
+            .produits-grid, .infos-grid, .avis-grid { grid-template-columns: 1fr; }
+            .histoire-values { grid-template-columns: 1fr; }
+            .cf-row { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="demo-bar">
+    <span>✦ Site exemple — Secteur Commerce Local</span>
+    <a href="index.html">← Retour au portfolio</a>
+</div>
+
+<div class="annonce">
+    🎂 <strong>Commandes de fête</strong> : Bûches de Noël et gâteaux d'anniversaire sur commande — <strong>3 jours à l'avance minimum</strong>
+</div>
+
+<nav>
+    <div class="inner">
+        <a href="#" class="nav-logo">
+            Boulangerie Fontaine
+            <span>Artisan boulanger-pâtissier depuis 1978</span>
+        </a>
+        <ul class="nav-links">
+            <li><a href="#produits">Produits</a></li>
+            <li><a href="#histoire">Notre histoire</a></li>
+            <li><a href="#clickcollect">Click & Collect</a></li>
+            <li><a href="#infos">Horaires</a></li>
+            <li><a href="#avis">Avis</a></li>
+        </ul>
+        <a href="#clickcollect" class="nav-commande">Commander</a>
+    </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+    <div class="container">
+        <div class="hero-text">
+            <div class="hero-tag">Strasbourg · Grande Île</div>
+            <h1>Le pain comme<br>on <em>aimait</em> le faire<br>autrefois</h1>
+            <p class="hero-desc">Depuis 1978, la famille Fontaine perpétue les gestes de l'artisanat boulanger. Levain naturel, farines biologiques moulues à la pierre, cuisson au four à sole — chez nous, rien n'est pressé.</p>
+            <div class="hero-btns">
+                <a href="#produits" class="btn-amber">Découvrir nos produits</a>
+                <a href="#clickcollect" class="btn-amber-outline">Commander en ligne</a>
+            </div>
+        </div>
+        <div class="hero-visual">
+            🥐
+            <div class="hero-badges">
+                <div class="hb">🏆 Meilleure baguette d'Alsace 2022</div>
+                <div class="hb">🌾 100 % farines Bio</div>
+                <div class="hb">🍞 Levain naturel maison</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- PRODUITS -->
+<section id="produits">
+    <div class="container">
+        <span class="s-tag">Nos créations</span>
+        <h2 class="s-title">Fait chaque matin,<br>avec <em>passion</em></h2>
+
+        <div class="produits-tabs">
+            <button class="ptab active" onclick="showPTab('pains', this)">Pains</button>
+            <button class="ptab" onclick="showPTab('viennoiseries', this)">Viennoiseries</button>
+            <button class="ptab" onclick="showPTab('patisseries', this)">Pâtisseries</button>
+            <button class="ptab" onclick="showPTab('traiteur', this)">Traiteur</button>
+        </div>
+
+        <div id="ptab-pains" class="produit-section active">
+            <div class="produits-grid">
+                <div class="produit-card">
+                    <div class="produit-img">🥖</div>
+                    <div class="produit-info">
+                        <div class="produit-name">La Baguette de Tradition</div>
+                        <p class="produit-desc">Farine T65 bio, levain naturel, cuisson lente sur sole en pierre. Croûte dorée, mie alvéolée.</p>
+                        <div class="produit-price">1,30 €</div>
+                    </div>
+                </div>
+                <div class="produit-card">
+                    <div class="produit-img">🍞</div>
+                    <div class="produit-info">
+                        <div class="produit-name">Pain de Campagne</div>
+                        <p class="produit-desc">Mélange de farines complètes et de seigle, levain de 48 h. Mie serrée, saveur prononcée.</p>
+                        <div class="produit-price">4,80 €</div>
+                    </div>
+                </div>
+                <div class="produit-card">
+                    <div class="produit-img">🌾</div>
+                    <div class="produit-info">
+                        <div class="produit-name">Pain aux Céréales</div>
+                        <p class="produit-desc">7 céréales, graines de tournesol et de lin, farine d'épeautre. Pain complet plein de vie.</p>
+                        <div class="produit-price">5,20 €</div>
+                    </div>
+                </div>
+                <div class="produit-card">
+                    <div class="produit-img">🫓</div>
+                    <div class="produit-info">
+                        <div class="produit-name">Pain au Seigle Alsacien</div>
+                        <p class="produit-desc">70 % de seigle, levain naturel de 72 h. Recette traditionnelle alsacienne. Idéal avec le munster.</p>
+                        <div class="produit-price">4,60 €</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="ptab-viennoiseries" class="produit-section">
+            <div class="produits-grid">
+                <div class="produit-card">
+                    <div class="produit-img">🥐</div>
+                    <div class="produit-info">
+                        <div class="produit-name">Croissant au Beurre</div>
+                        <p class="produit-desc">Beurre AOP de qualité extra, feuilletage en 27 couches, caramélisation naturelle.</p>
+                        <div class="produit-price">1,50 €</div>
+                    </div>
+                </div>
+                <div class="produit-card">
+                    <div class="produit-img">🥨</div>
+                    <div class="produit-info">
+                        <div class="produit-name">Bretzel Alsacien</div>
+                        <p class="produit-desc">Notre spécialité régionale. Croûte brillante au gros sel, mie moelleuse. Symbole d'Alsace.</p>
+                        <div class="produit-price">1,40 €</div>
+                    </div>
+                </div>
+                <div class="produit-card">
+                    <div class="produit-img">🍩</div>
+                    <div class="produit-info">
+                        <div class="produit-name">Pain au Chocolat</div>
+                        <p class="produit-desc">Chocolat pur Valrhona 66 %, feuilletage beurré, deux barres de chocolat noir pour plus de plaisir.</p>
+                        <div class="produit-price">1,80 €</div>
+                    </div>
+                </div>
+                <div class="produit-card">
+                    <div class="produit-img">🍞</div>
+                    <div class="produit-info">
+                        <div class="produit-name">Kougelhopf</div>
+                        <p class="produit-desc">La grande spécialité alsacienne. Raisins secs macérés au kirsch, amandes entières, pâte briochée.</p>
+                        <div class="produit-price">12,00 € (4-6 pers.)</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="ptab-patisseries" class="produit-section">
+            <div class="produits-grid">
+                <div class="produit-card">
+                    <div class="produit-img">🎂</div>
+                    <div class="produit-info">
+                        <div class="produit-name">Tarte aux Mirabelles</div>
+                        <p class="produit-desc">Mirabelles de Lorraine confites, crème d'amandes maison, pâte sablée maison. Saison : juillet-août.</p>
+                        <div class="produit-price">22 € (6 pers.)</div>
+                    </div>
+                </div>
+                <div class="produit-card">
+                    <div class="produit-img">🍰</div>
+                    <div class="produit-info">
+                        <div class="produit-name">Forêt-Noire Maison</div>
+                        <p class="produit-desc">Génoise au cacao, cerises griotte, chantilly au kirsch d'Alsace, copeaux de chocolat noir.</p>
+                        <div class="produit-price">28 € (6 pers.)</div>
+                    </div>
+                </div>
+                <div class="produit-card">
+                    <div class="produit-img">🥮</div>
+                    <div class="produit-info">
+                        <div class="produit-name">Millefeuille Vanille</div>
+                        <p class="produit-desc">Feuilletage caramélisé, crème pâtissière à la vanille Bourbon, glaçage royal marbré.</p>
+                        <div class="produit-price">4,50 €</div>
+                    </div>
+                </div>
+                <div class="produit-card">
+                    <div class="produit-img">🍫</div>
+                    <div class="produit-info">
+                        <div class="produit-name">Fondant Chocolat</div>
+                        <p class="produit-desc">Cœur fondant Valrhona, caramel beurre salé maison, crumble praliné-noisette. Divin.</p>
+                        <div class="produit-price">5,20 €</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="ptab-traiteur" class="produit-section">
+            <div class="produits-grid">
+                <div class="produit-card">
+                    <div class="produit-img">🥪</div>
+                    <div class="produit-info">
+                        <div class="produit-name">Sandwich maison</div>
+                        <p class="produit-desc">Pain maison, garnitures du jour. Jambon cru & emmental, thon & cornichons, poulet-moutarde.</p>
+                        <div class="produit-price">5,50 €</div>
+                    </div>
+                </div>
+                <div class="produit-card">
+                    <div class="produit-img">🥗</div>
+                    <div class="produit-info">
+                        <div class="produit-name">Quiche Lorraine</div>
+                        <p class="produit-desc">Pâte brisée maison, appareil aux lardons, crème fraîche et gruyère. Part généreuse.</p>
+                        <div class="produit-price">4,80 €</div>
+                    </div>
+                </div>
+                <div class="produit-card">
+                    <div class="produit-img">🎁</div>
+                    <div class="produit-info">
+                        <div class="produit-name">Plateau Petit-Déjeuner</div>
+                        <p class="produit-desc">Assortiment de viennoiseries, pains, confitures maison. Idéal pour vos réunions. Sur commande.</p>
+                        <div class="produit-price">à partir de 35 €</div>
+                    </div>
+                </div>
+                <div class="produit-card">
+                    <div class="produit-img">🎂</div>
+                    <div class="produit-info">
+                        <div class="produit-name">Gâteau sur Commande</div>
+                        <p class="produit-desc">Anniversaire, mariage, baptême — nous réalisons votre gâteau personnalisé. Délai 3 jours min.</p>
+                        <div class="produit-price">Sur devis</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- HISTOIRE -->
+<section id="histoire">
+    <div class="container">
+        <div class="histoire-grid">
+            <div class="histoire-text">
+                <span class="s-tag">Notre histoire</span>
+                <h2 class="s-title">Trois générations<br>au service de <em>l'artisanat</em></h2>
+                <p class="s-desc">En 1978, Henri Fontaine ouvre sa boulangerie au cœur de Strasbourg avec une conviction : le bon pain prend du temps. Quarante-cinq ans plus tard, son petit-fils Lucas perpétue ce savoir-faire avec les mêmes farines, les mêmes recettes et la même exigence.</p>
+                <p class="s-desc" style="margin-top: 14px;">Tout est fait sur place chaque nuit : la fermentation du levain, le pétrissage à la main pour les spécialités, la cuisson au four à sole. Rien n'est surgelé. Rien n'est livré tout prêt.</p>
+                <div class="histoire-values">
+                    <div class="hv">
+                        <div class="hv-num">1978</div>
+                        <div class="hv-label">Année de fondation</div>
+                    </div>
+                    <div class="hv">
+                        <div class="hv-num">3</div>
+                        <div class="hv-label">Générations de boulangers</div>
+                    </div>
+                    <div class="hv">
+                        <div class="hv-num">100 %</div>
+                        <div class="hv-label">Farines biologiques locales</div>
+                    </div>
+                    <div class="hv">
+                        <div class="hv-num">4h</div>
+                        <div class="hv-label">Le four s'allume chaque matin</div>
+                    </div>
+                </div>
+            </div>
+            <div class="histoire-visual">🍞</div>
+        </div>
+    </div>
+</section>
+
+<!-- GALERIE -->
+<section id="galerie">
+    <div class="container">
+        <div class="galerie-header">
+            <span class="s-tag">Galerie</span>
+            <h2 class="s-title">L'<em>atelier</em> en images</h2>
+        </div>
+        <div class="galerie-grid">
+            <div class="galerie-item">🥐</div>
+            <div class="galerie-item">🍞</div>
+            <div class="galerie-item">🎂</div>
+            <div class="galerie-item">🥨</div>
+            <div class="galerie-item">🍰</div>
+            <div class="galerie-item">🌾</div>
+        </div>
+    </div>
+</section>
+
+<!-- CLICK & COLLECT -->
+<section id="clickcollect">
+    <div class="container">
+        <span class="s-tag">Commander en ligne</span>
+        <h2 class="s-title">Click & Collect<br><em>sans attente</em></h2>
+        <div class="cc-grid">
+            <div class="cc-info">
+                <p>Commandez vos produits en ligne et récupérez-les à la boulangerie au créneau choisi. Prépayé en ligne, prêt à emporter — zéro file d'attente.</p>
+                <div class="cc-steps">
+                    <div class="cc-step">
+                        <div class="cc-num">1</div>
+                        <div>
+                            <div class="cc-step-title">Remplissez le formulaire</div>
+                            <p class="cc-step-desc">Choisissez vos produits, la date et l'heure de retrait souhaitée.</p>
+                        </div>
+                    </div>
+                    <div class="cc-step">
+                        <div class="cc-num">2</div>
+                        <div>
+                            <div class="cc-step-title">Confirmation par email</div>
+                            <p class="cc-step-desc">Vous recevez votre confirmation et votre numéro de commande sous 2 heures.</p>
+                        </div>
+                    </div>
+                    <div class="cc-step">
+                        <div class="cc-num">3</div>
+                        <div>
+                            <div class="cc-step-title">Retrait en boutique</div>
+                            <p class="cc-step-desc">Présentez votre numéro de commande à la caisse. Votre commande vous est remise directement.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="cc-form">
+                <div class="cc-form-title">Votre commande</div>
+                <form id="commandeForm">
+                    <div style="display: flex; flex-direction: column; gap: 14px;">
+                        <div class="cf-row">
+                            <div class="cf-group">
+                                <label>Prénom</label>
+                                <input type="text" placeholder="Marie" required>
+                            </div>
+                            <div class="cf-group">
+                                <label>Nom</label>
+                                <input type="text" placeholder="Müller" required>
+                            </div>
+                        </div>
+                        <div class="cf-group">
+                            <label>Téléphone</label>
+                            <input type="tel" placeholder="06 XX XX XX XX" required>
+                        </div>
+                        <div class="cf-group">
+                            <label>Email (pour la confirmation)</label>
+                            <input type="email" placeholder="marie@exemple.fr">
+                        </div>
+                        <div class="cf-row">
+                            <div class="cf-group">
+                                <label>Date de retrait</label>
+                                <input type="date" required>
+                            </div>
+                            <div class="cf-group">
+                                <label>Créneau</label>
+                                <select>
+                                    <option>7h – 8h</option>
+                                    <option>8h – 10h</option>
+                                    <option>10h – 12h</option>
+                                    <option>14h – 17h</option>
+                                    <option>17h – 19h</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="cf-group">
+                            <label>Votre commande (produits & quantités)</label>
+                            <textarea rows="4" placeholder="Ex : 2 baguettes tradition, 1 pain de campagne, 4 croissants, 1 Kougelhopf…"></textarea>
+                        </div>
+                        <button type="submit" class="cf-submit">Envoyer ma commande →</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- INFOS -->
+<section id="infos">
+    <div class="container">
+        <span class="s-tag">Informations pratiques</span>
+        <h2 class="s-title">Nous trouver</h2>
+        <div class="infos-grid">
+            <div class="info-block">
+                <div class="info-ico">🕒</div>
+                <div class="info-title">Horaires d'ouverture</div>
+                <div class="info-content">
+                    Mardi – Vendredi : 7h – 19h30<br>
+                    Samedi : 7h – 19h30<br>
+                    Dimanche : 7h – 13h30<br>
+                    <span class="closed">Lundi : fermé</span>
+                </div>
+            </div>
+            <div class="info-block">
+                <div class="info-ico">📍</div>
+                <div class="info-title">Adresse</div>
+                <div class="info-content">
+                    24 rue de la Mésange<br>
+                    67000 Strasbourg<br><br>
+                    Tramway A & D · Arrêt Homme de Fer<br>
+                    Parking Austerlitz à 200 m
+                </div>
+            </div>
+            <div class="info-block">
+                <div class="info-ico">📞</div>
+                <div class="info-title">Contact</div>
+                <div class="info-content">
+                    03 88 XX XX XX<br>
+                    boulangerie.fontaine@gmail.com<br><br>
+                    Commandes spéciales :<br>
+                    03 88 XX XX XX (même numéro)
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- AVIS -->
+<section id="avis">
+    <div class="container">
+        <span class="s-tag">Avis clients</span>
+        <h2 class="s-title">Ils nous font <em>confiance</em></h2>
+        <div class="avis-grid">
+            <div class="avis-card">
+                <div class="a-stars">★★★★★</div>
+                <p class="a-text">« La meilleure baguette de Strasbourg, sans aucun doute. La croûte croustille encore chaud, la mie est parfaite. Je fais 2 km de plus chaque matin pour venir ici plutôt que d'aller chez le boulanger d'à côté. »</p>
+                <div class="a-name">Thomas K.</div>
+                <div class="a-detail">Baguette de Tradition</div>
+            </div>
+            <div class="avis-card">
+                <div class="a-stars">★★★★★</div>
+                <p class="a-text">« Lucas a réalisé le gâteau de mariage de notre fille. Un chef-d'œuvre. Toute la famille en parle encore. Tout était parfait : la présentation, le goût, les saveurs. On reviendra pour chaque occasion. »</p>
+                <div class="a-name">Geneviève R.</div>
+                <div class="a-detail">Gâteau de mariage sur commande</div>
+            </div>
+            <div class="avis-card">
+                <div class="a-stars">★★★★★</div>
+                <p class="a-text">« Le Kougelhopf est une institution chez nous. Depuis que j'ai découvert celui de la Boulangerie Fontaine, impossible de manger autre chose. La recette de la grand-mère, ça se sent vraiment. Merci à toute l'équipe. »</p>
+                <div class="a-name">Élise M.</div>
+                <div class="a-detail">Kougelhopf traditionnel</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <div class="container">
+        <div class="footer-grid">
+            <div>
+                <div class="footer-logo">Boulangerie Fontaine</div>
+                <p class="footer-tagline">Artisan boulanger-pâtissier à Strasbourg depuis 1978. Trois générations au service du pain artisanal, avec des farines biologiques et un levain naturel maison.</p>
+            </div>
+            <div class="f-col">
+                <div class="f-col-title">Produits</div>
+                <ul>
+                    <li><a href="#">Pains artisanaux</a></li>
+                    <li><a href="#">Viennoiseries</a></li>
+                    <li><a href="#">Pâtisseries</a></li>
+                    <li><a href="#">Traiteur & Commandes</a></li>
+                </ul>
+            </div>
+            <div class="f-col">
+                <div class="f-col-title">Infos</div>
+                <ul>
+                    <li><a href="#">24 rue de la Mésange</a></li>
+                    <li><a href="#">67000 Strasbourg</a></li>
+                    <li><a href="#">03 88 XX XX XX</a></li>
+                    <li><a href="#">Mentions légales</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span>© 2024 Boulangerie-Pâtisserie Fontaine — Artisan Boulanger depuis 1978</span>
+            <span>Site réalisé par WebVitrine</span>
+        </div>
+    </div>
+</footer>
+
+<script>
+    function showPTab(id, btn) {
+        document.querySelectorAll('.produit-section').forEach(s => s.classList.remove('active'));
+        document.querySelectorAll('.ptab').forEach(t => t.classList.remove('active'));
+        document.getElementById('ptab-' + id).classList.add('active');
+        btn.classList.add('active');
+    }
+    document.getElementById('commandeForm').addEventListener('submit', e => {
+        e.preventDefault();
+        const btn = e.target.querySelector('.cf-submit');
+        btn.textContent = '✓ Commande reçue — confirmation par email dans 2 heures';
+        btn.style.background = '#166534';
+        btn.disabled = true;
+    });
+</script>
+</body>
+</html>

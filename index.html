@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enzo Pitre — Création de sites web pour les professionnels</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,300;1,9..144,400;1,9..144,600&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --bg:      #0d0c0a;
+            --bg2:     #141210;
+            --bg3:     #1c1a17;
+            --border:  rgba(242,237,230,0.07);
+            --border2: rgba(242,237,230,0.13);
+            --text:    #f2ede6;
+            --dim:     rgba(242,237,230,0.52);
+            --muted:   rgba(242,237,230,0.28);
+            --accent:  #d4541a;
+            --accent2: #e86530;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'DM Sans', system-ui, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            overflow-x: hidden;
+            font-size: 16px;
+            line-height: 1.6;
+        }
+
+        .container { max-width: 1080px; margin: 0 auto; padding: 0 28px; }
+
+        /* ── NAV ── */
+        nav {
+            position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+            padding: 24px 0; transition: all 0.3s;
+        }
+        nav.scrolled {
+            background: rgba(13,12,10,0.95);
+            backdrop-filter: blur(16px);
+            padding: 16px 0;
+            border-bottom: 1px solid var(--border);
+        }
+        nav .inner {
+            display: flex; align-items: center; justify-content: space-between;
+            max-width: 1080px; margin: 0 auto; padding: 0 28px;
+        }
+        .nav-name {
+            font-family: 'Fraunces', serif;
+            font-size: 18px; font-weight: 600;
+            color: var(--text); text-decoration: none;
+        }
+        .nav-links { display: flex; gap: 32px; list-style: none; }
+        .nav-links a {
+            font-size: 14px; font-weight: 400; color: var(--dim);
+            text-decoration: none; transition: color 0.2s;
+        }
+        .nav-links a:hover { color: var(--text); }
+        .nav-cta {
+            font-size: 13px; font-weight: 600; color: var(--accent);
+            text-decoration: none; border: 1px solid rgba(212,84,26,0.4);
+            padding: 8px 18px; transition: all 0.2s;
+        }
+        .nav-cta:hover { background: var(--accent); color: white; border-color: var(--accent); }
+        .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; background: none; border: none; }
+        .hamburger span { display: block; width: 22px; height: 1.5px; background: var(--text); }
+
+        /* ── HERO ── */
+        .hero {
+            min-height: 100vh; display: flex; align-items: center;
+            padding: 120px 0 100px; position: relative; overflow: hidden;
+        }
+        .hero::before {
+            content: ''; position: absolute;
+            top: 15%; right: -10%; width: 55%; height: 70%;
+            background: radial-gradient(ellipse, rgba(212,84,26,0.06) 0%, transparent 65%);
+            pointer-events: none;
+        }
+        .hero .container { position: relative; z-index: 1; }
+
+        .hero-intro {
+            font-size: 13px; font-weight: 500; letter-spacing: 0.12em;
+            text-transform: uppercase; color: var(--accent);
+            margin-bottom: 28px; display: flex; align-items: center; gap: 12px;
+        }
+        .hero-intro::before { content: ''; width: 28px; height: 1px; background: var(--accent); }
+
+        .hero h1 {
+            font-family: 'Fraunces', serif;
+            font-size: clamp(46px, 6.5vw, 88px);
+            font-weight: 300;
+            line-height: 1.06;
+            letter-spacing: -0.02em;
+            margin-bottom: 28px;
+            max-width: 720px;
+        }
+        .hero h1 em {
+            font-style: italic;
+            color: var(--accent);
+            font-weight: 400;
+        }
+
+        .hero-desc {
+            font-size: 17px; font-weight: 300; color: var(--dim);
+            max-width: 480px; line-height: 1.78; margin-bottom: 44px;
+        }
+
+        .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 72px; }
+
+        .btn-primary {
+            display: inline-flex; align-items: center; gap: 9px;
+            background: var(--accent); color: white;
+            text-decoration: none; padding: 14px 28px;
+            font-size: 14px; font-weight: 600;
+            transition: background 0.2s, transform 0.2s;
+        }
+        .btn-primary:hover { background: var(--accent2); transform: translateY(-1px); }
+
+        .btn-secondary {
+            display: inline-flex; align-items: center; gap: 9px;
+            border: 1px solid var(--border2); color: var(--text);
+            text-decoration: none; padding: 14px 28px;
+            font-size: 14px; font-weight: 500;
+            transition: all 0.2s;
+        }
+        .btn-secondary:hover { border-color: rgba(242,237,230,0.3); background: rgba(242,237,230,0.04); }
+
+        .hero-proof {
+            display: flex; gap: 0;
+            border-top: 1px solid var(--border);
+            padding-top: 36px;
+        }
+        .proof-item {
+            flex: 1;
+            padding: 0 32px 0 0;
+            border-right: 1px solid var(--border);
+            margin-right: 32px;
+        }
+        .proof-item:last-child { border-right: none; margin-right: 0; }
+        .proof-num {
+            font-family: 'Fraunces', serif;
+            font-size: 38px; font-weight: 600; color: var(--text);
+            line-height: 1; margin-bottom: 5px;
+        }
+        .proof-label { font-size: 13px; color: var(--muted); font-weight: 400; }
+
+        /* ── SECTIONS SHARED ── */
+        section { padding: 96px 0; }
+
+        .s-eyebrow {
+            font-size: 11px; font-weight: 600;
+            letter-spacing: 0.18em; text-transform: uppercase;
+            color: var(--accent); margin-bottom: 18px; display: block;
+        }
+        .s-title {
+            font-family: 'Fraunces', serif;
+            font-size: clamp(28px, 4vw, 48px);
+            font-weight: 300; line-height: 1.12;
+            letter-spacing: -0.02em; margin-bottom: 16px;
+        }
+        .s-title em { font-style: italic; color: var(--dim); }
+        .s-desc { font-size: 16px; color: var(--dim); line-height: 1.75; max-width: 480px; }
+
+        /* ── DOMAINS ── */
+        #domaines { background: var(--bg2); border-top: 1px solid var(--border); }
+
+        .domains-intro {
+            display: grid; grid-template-columns: 1fr 1fr; gap: 64px;
+            align-items: end; margin-bottom: 56px;
+        }
+
+        .domains-grid {
+            display: grid; grid-template-columns: repeat(4, 1fr);
+            gap: 1px; background: var(--border);
+        }
+
+        .domain-card {
+            background: var(--bg2);
+            padding: 26px 22px 22px;
+            text-decoration: none; color: var(--text);
+            display: flex; flex-direction: column; gap: 12px;
+            transition: background 0.25s;
+        }
+        .domain-card:hover { background: var(--bg3); }
+
+        .d-ico {
+            font-size: 24px; margin-bottom: 2px;
+            display: block;
+        }
+        .d-name {
+            font-size: 15px; font-weight: 600;
+            line-height: 1.2;
+        }
+        .d-desc { font-size: 12px; color: var(--muted); line-height: 1.6; }
+        .d-link {
+            font-size: 12px; color: var(--accent);
+            margin-top: auto; font-weight: 500;
+            opacity: 0; transform: translateY(4px);
+            transition: all 0.2s; display: inline-block;
+        }
+        .domain-card:hover .d-link { opacity: 1; transform: translateY(0); }
+
+        /* ── PROCESS ── */
+        #processus { border-top: 1px solid var(--border); }
+
+        .process-list {
+            display: flex; flex-direction: column; gap: 0;
+            margin-top: 52px; max-width: 700px;
+        }
+        .process-item {
+            display: grid; grid-template-columns: 60px 1fr;
+            gap: 24px; padding: 28px 0;
+            border-bottom: 1px solid var(--border);
+            align-items: start;
+        }
+        .p-num {
+            font-family: 'Fraunces', serif;
+            font-size: 36px; font-weight: 300; color: var(--accent);
+            line-height: 1; padding-top: 3px;
+        }
+        .p-info h4 { font-size: 16px; font-weight: 600; margin-bottom: 7px; }
+        .p-info p { font-size: 14px; color: var(--dim); line-height: 1.7; }
+
+        /* ── AVANTAGES ── */
+        #avantages { background: var(--bg2); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+
+        .avantages-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; margin-top: 52px; }
+        .av-card { padding: 0; }
+        .av-icon { font-size: 22px; margin-bottom: 14px; display: block; }
+        .av-title { font-size: 15px; font-weight: 600; margin-bottom: 8px; }
+        .av-desc { font-size: 14px; color: var(--dim); line-height: 1.7; }
+
+        /* ── TEMOIGNAGES ── */
+        #avis { border-top: 1px solid var(--border); }
+
+        .avis-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 52px; }
+        .avis-card {
+            background: var(--bg2); border: 1px solid var(--border);
+            padding: 26px 22px;
+        }
+        .avis-stars { color: #c8861a; font-size: 13px; letter-spacing: 2px; margin-bottom: 14px; }
+        .avis-text {
+            font-family: 'Fraunces', serif;
+            font-size: 16px; font-weight: 300; font-style: italic;
+            color: var(--text); line-height: 1.7; margin-bottom: 20px;
+        }
+        .avis-author { font-size: 13px; font-weight: 600; }
+        .avis-role { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+        /* ── CONTACT ── */
+        #contact { background: var(--bg2); border-top: 1px solid var(--border); }
+
+        .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; margin-top: 52px; }
+
+        .contact-left h3 {
+            font-family: 'Fraunces', serif;
+            font-size: 24px; font-weight: 300; margin-bottom: 16px; line-height: 1.3;
+        }
+        .contact-left p { font-size: 15px; color: var(--dim); line-height: 1.75; margin-bottom: 36px; }
+
+        .contact-infos { display: flex; flex-direction: column; gap: 0; }
+        .c-row {
+            display: flex; align-items: center; gap: 14px;
+            padding: 14px 0; border-bottom: 1px solid var(--border);
+        }
+        .c-ico {
+            width: 38px; height: 38px; background: rgba(212,84,26,0.1);
+            border: 1px solid rgba(212,84,26,0.2);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 16px; flex-shrink: 0;
+        }
+        .c-label { font-size: 10px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); margin-bottom: 2px; }
+        .c-val { font-size: 14px; font-weight: 500; }
+        .c-val a { color: var(--text); text-decoration: none; }
+        .c-val a:hover { color: var(--accent); }
+
+        .contact-form { display: flex; flex-direction: column; gap: 14px; }
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+        .fg { display: flex; flex-direction: column; gap: 5px; }
+        .fg label { font-size: 12px; font-weight: 500; color: var(--muted); }
+        .fg input,
+        .fg select,
+        .fg textarea {
+            background: rgba(242,237,230,0.04);
+            border: 1px solid var(--border);
+            padding: 11px 14px;
+            color: var(--text); font-size: 14px; font-family: inherit;
+            outline: none; transition: border-color 0.2s;
+        }
+        .fg select option { background: var(--bg2); }
+        .fg input:focus, .fg select:focus, .fg textarea:focus { border-color: var(--accent); }
+        .fg textarea { resize: vertical; min-height: 100px; }
+        .form-submit {
+            background: var(--accent); color: white; border: none;
+            padding: 14px 28px; font-size: 14px; font-weight: 600;
+            cursor: pointer; transition: background 0.2s, transform 0.2s;
+            font-family: inherit; align-self: flex-start;
+        }
+        .form-submit:hover { background: var(--accent2); transform: translateY(-1px); }
+
+        /* ── FOOTER ── */
+        footer {
+            padding: 40px 0;
+            border-top: 1px solid var(--border);
+        }
+        footer .inner {
+            max-width: 1080px; margin: 0 auto; padding: 0 28px;
+            display: flex; align-items: center; justify-content: space-between;
+        }
+        .footer-name {
+            font-family: 'Fraunces', serif;
+            font-size: 16px; color: var(--text); font-weight: 400;
+        }
+        .footer-links { display: flex; gap: 22px; }
+        .footer-links a {
+            font-size: 13px; color: var(--muted); text-decoration: none; transition: color 0.2s;
+        }
+        .footer-links a:hover { color: var(--dim); }
+
+        /* ── FADE IN ── */
+        .reveal {
+            opacity: 0; transform: translateY(22px);
+            transition: opacity 0.65s ease, transform 0.65s ease;
+        }
+        .reveal.in { opacity: 1; transform: translateY(0); }
+
+        /* ── RESPONSIVE ── */
+        @media (max-width: 860px) {
+            .domains-grid { grid-template-columns: repeat(2, 1fr); }
+            .avantages-grid { grid-template-columns: 1fr 1fr; }
+            .contact-grid { grid-template-columns: 1fr; gap: 44px; }
+            .domains-intro { grid-template-columns: 1fr; gap: 20px; }
+            .nav-links, .nav-cta { display: none; }
+            .hamburger { display: flex; }
+            .avis-grid { grid-template-columns: 1fr 1fr; }
+            .hero-proof { gap: 0; flex-wrap: wrap; }
+            .proof-item { min-width: 120px; }
+            footer .inner { flex-direction: column; gap: 14px; text-align: center; }
+        }
+        @media (max-width: 560px) {
+            .domains-grid { grid-template-columns: 1fr 1fr; }
+            .avantages-grid, .avis-grid { grid-template-columns: 1fr; }
+            .form-row { grid-template-columns: 1fr; }
+            .hero h1 { font-size: 42px; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+    <div class="inner">
+        <a href="#" class="nav-name">Enzo Pitre</a>
+        <ul class="nav-links">
+            <li><a href="#domaines">Réalisations</a></li>
+            <li><a href="#processus">Comment ça marche</a></li>
+            <li><a href="#avis">Avis</a></li>
+            <li><a href="#contact">Me contacter</a></li>
+        </ul>
+        <a href="tel:0637339420" class="nav-cta">06 37 33 94 20</a>
+        <button class="hamburger" id="hamburger" aria-label="Menu">
+            <span></span><span></span><span></span>
+        </button>
+    </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+    <div class="container">
+        <div class="hero-intro">Développeur web indépendant</div>
+        <h1>Votre activité mérite<br>un site qui <em>travaille</em><br>pour vous.</h1>
+        <p class="hero-desc">Je crée des sites vitrines professionnels pour les artisans, commerçants et indépendants qui n'ont pas le temps de s'en occuper. Propre, rapide, livré en une semaine.</p>
+        <div class="hero-actions">
+            <a href="#domaines" class="btn-primary">Voir des exemples →</a>
+            <a href="#contact" class="btn-secondary">Demander un devis gratuit</a>
+        </div>
+        <div class="hero-proof">
+            <div class="proof-item">
+                <div class="proof-num">7 j</div>
+                <div class="proof-label">Délai de livraison moyen</div>
+            </div>
+            <div class="proof-item">
+                <div class="proof-num">8</div>
+                <div class="proof-label">Secteurs d'activité</div>
+            </div>
+            <div class="proof-item">
+                <div class="proof-num">0 €</div>
+                <div class="proof-label">Pour le devis</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- DOMAINS -->
+<section id="domaines">
+    <div class="container">
+        <div class="domains-intro">
+            <div>
+                <span class="s-eyebrow reveal">Exemples de sites</span>
+                <h2 class="s-title reveal">Un site adapté<br>à votre <em>métier</em></h2>
+            </div>
+            <p class="s-desc reveal">Chaque exemple ci-dessous est un site complet et fonctionnel. Cliquez pour le voir tel qu'un client le verrait.</p>
+        </div>
+
+        <div class="domains-grid">
+            <a href="restaurant.html" class="domain-card reveal" data-d="restaurant">
+                <span class="d-ico">🍽️</span>
+                <div class="d-name">Restauration</div>
+                <p class="d-desc">Restaurants, brasseries, cafés. Menu, réservation, galerie.</p>
+                <span class="d-link">Voir l'exemple →</span>
+            </a>
+            <a href="artisan.html" class="domain-card reveal" data-d="artisan">
+                <span class="d-ico">🔧</span>
+                <div class="d-name">Artisanat & BTP</div>
+                <p class="d-desc">Plombiers, électriciens, menuisiers. Devis, avis clients, zone d'intervention.</p>
+                <span class="d-link">Voir l'exemple →</span>
+            </a>
+            <a href="sante.html" class="domain-card reveal" data-d="sante">
+                <span class="d-ico">🏥</span>
+                <div class="d-name">Santé & Médecine</div>
+                <p class="d-desc">Médecins, dentistes, kinés. Cabinet, équipe, prise de RDV.</p>
+                <span class="d-link">Voir l'exemple →</span>
+            </a>
+            <a href="immobilier.html" class="domain-card reveal" data-d="immo">
+                <span class="d-ico">🏠</span>
+                <div class="d-name">Immobilier</div>
+                <p class="d-desc">Agences, agents indépendants. Annonces, estimation, équipe.</p>
+                <span class="d-link">Voir l'exemple →</span>
+            </a>
+            <a href="beaute.html" class="domain-card reveal" data-d="beaute">
+                <span class="d-ico">💆</span>
+                <div class="d-name">Beauté & Bien-être</div>
+                <p class="d-desc">Coiffeurs, esthéticiennes, spas. Tarifs, réservation, galerie.</p>
+                <span class="d-link">Voir l'exemple →</span>
+            </a>
+            <a href="sport.html" class="domain-card reveal" data-d="sport">
+                <span class="d-ico">💪</span>
+                <div class="d-name">Sport & Fitness</div>
+                <p class="d-desc">Salles de sport, coachs. Abonnements, cours, planning.</p>
+                <span class="d-link">Voir l'exemple →</span>
+            </a>
+            <a href="juridique.html" class="domain-card reveal" data-d="juridique">
+                <span class="d-ico">⚖️</span>
+                <div class="d-name">Juridique & Finance</div>
+                <p class="d-desc">Avocats, notaires, comptables. Expertises, équipe, contact.</p>
+                <span class="d-link">Voir l'exemple →</span>
+            </a>
+            <a href="boulangerie.html" class="domain-card reveal" data-d="boulangerie">
+                <span class="d-ico">🥐</span>
+                <div class="d-name">Commerce local</div>
+                <p class="d-desc">Boulangeries, épiceries, fleuristes. Produits, horaires, commande.</p>
+                <span class="d-link">Voir l'exemple →</span>
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- PROCESS -->
+<section id="processus">
+    <div class="container">
+        <span class="s-eyebrow reveal">Comment ça se passe</span>
+        <h2 class="s-title reveal">Simple du début à la fin</h2>
+
+        <div class="process-list">
+            <div class="process-item reveal">
+                <div class="p-num">01</div>
+                <div class="p-info">
+                    <h4>On se parle</h4>
+                    <p>Un appel de 20 minutes pour que je comprenne votre activité, vos clients et ce que vous voulez transmettre. Pas de formulaire à remplir, pas de RDV payant.</p>
+                </div>
+            </div>
+            <div class="process-item reveal">
+                <div class="p-num">02</div>
+                <div class="p-info">
+                    <h4>Je vous envoie une maquette</h4>
+                    <p>Avant de commencer quoi que ce soit, vous voyez à quoi ressemblera votre site. On ajuste ensemble jusqu'à ce que ce soit exactement ce que vous vouliez.</p>
+                </div>
+            </div>
+            <div class="process-item reveal">
+                <div class="p-num">03</div>
+                <div class="p-info">
+                    <h4>Je développe votre site</h4>
+                    <p>Une fois validé, je m'occupe de tout : développement, textes, photos (ou intégration des vôtres), mise en ligne sur votre nom de domaine.</p>
+                </div>
+            </div>
+            <div class="process-item reveal">
+                <div class="p-num">04</div>
+                <div class="p-info">
+                    <h4>Votre site est en ligne</h4>
+                    <p>Je configure votre fiche Google, les réglages SEO et je vous explique comment modifier votre site vous-même si besoin. Je reste disponible après la livraison.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- AVANTAGES -->
+<section id="avantages">
+    <div class="container">
+        <span class="s-eyebrow reveal">Ce que vous obtenez</span>
+        <h2 class="s-title reveal">Pas de prise de tête,<br><em>que du résultat</em></h2>
+
+        <div class="avantages-grid">
+            <div class="av-card reveal">
+                <span class="av-icon">⚡</span>
+                <div class="av-title">Rapide à charger</div>
+                <p class="av-desc">Votre site s'ouvre en moins de 2 secondes. Pas de plugins inutiles, pas de code lourd — juste ce qu'il faut pour que ça marche bien.</p>
+            </div>
+            <div class="av-card reveal">
+                <span class="av-icon">📱</span>
+                <div class="av-title">Parfait sur mobile</div>
+                <p class="av-desc">La majorité de vos visiteurs arrivent sur téléphone. Votre site s'adapte automatiquement à tous les écrans, sans compromis.</p>
+            </div>
+            <div class="av-card reveal">
+                <span class="av-icon">📍</span>
+                <div class="av-title">Visible sur Google</div>
+                <p class="av-desc">Je configure votre fiche Google Business, les balises SEO et les données structurées pour que les gens vous trouvent quand ils cherchent votre activité.</p>
+            </div>
+            <div class="av-card reveal">
+                <span class="av-icon">🔒</span>
+                <div class="av-title">Sécurisé & RGPD</div>
+                <p class="av-desc">HTTPS, certificat SSL, mentions légales et gestion des cookies inclus. Votre site est aux normes dès la mise en ligne.</p>
+            </div>
+            <div class="av-card reveal">
+                <span class="av-icon">✏️</span>
+                <div class="av-title">Modifiable facilement</div>
+                <p class="av-desc">Je vous apprends à changer vos textes, photos et horaires vous-même si vous le souhaitez. Pas besoin de repasser par moi pour ça.</p>
+            </div>
+            <div class="av-card reveal">
+                <span class="av-icon">📞</span>
+                <div class="av-title">Je reste là après</div>
+                <p class="av-desc">Un problème ? Une mise à jour ? Je réponds au téléphone ou par message. Pas de ticket support, pas d'attente — vous avez mon numéro direct.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- AVIS -->
+<section id="avis">
+    <div class="container">
+        <span class="s-eyebrow reveal">Retours clients</span>
+        <h2 class="s-title reveal">Ce qu'ils en disent</h2>
+
+        <div class="avis-grid">
+            <div class="avis-card reveal">
+                <div class="avis-stars">★★★★★</div>
+                <p class="avis-text">« Mon site a été livré en 6 jours. Depuis, je reçois des demandes de devis toutes les semaines via le formulaire. L'investissement a été rentabilisé en moins d'un mois. »</p>
+                <div class="avis-author">Jean-Marc C.</div>
+                <div class="avis-role">Plombier-chauffagiste, Lyon</div>
+            </div>
+            <div class="avis-card reveal">
+                <div class="avis-stars">★★★★★</div>
+                <p class="avis-text">« Il a su capter exactement l'ambiance que je voulais pour mon salon. Mes clientes me demandent régulièrement comment j'ai eu un si beau site. »</p>
+                <div class="avis-author">Sophie C.</div>
+                <div class="avis-role">Coiffeuse indépendante, Paris</div>
+            </div>
+            <div class="avis-card reveal">
+                <div class="avis-stars">★★★★★</div>
+                <p class="avis-text">« J'avais essayé de faire mon site moi-même avec un constructeur en ligne, le résultat était décevant. Là, le rendu est d'un autre niveau et ça m'a coûté bien moins cher que ce que j'imaginais. »</p>
+                <div class="avis-author">Dr. D. L.</div>
+                <div class="avis-role">Chirurgien-dentiste, Bordeaux</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+    <div class="container">
+        <span class="s-eyebrow reveal">Parlons de votre projet</span>
+        <h2 class="s-title reveal">Un échange gratuit,<br><em>sans engagement</em></h2>
+
+        <div class="contact-grid">
+            <div class="contact-left reveal">
+                <h3>Vous avez des questions ?<br>Je vous réponds dans la journée.</h3>
+                <p>Que vous ayez un projet concret ou que vous vouliez juste savoir combien ça coûte et combien de temps ça prend — appelez-moi ou envoyez un message.</p>
+
+                <div class="contact-infos">
+                    <div class="c-row">
+                        <div class="c-ico">📞</div>
+                        <div>
+                            <div class="c-label">Téléphone</div>
+                            <div class="c-val"><a href="tel:0637339420">06 37 33 94 20</a></div>
+                        </div>
+                    </div>
+                    <div class="c-row">
+                        <div class="c-ico">📧</div>
+                        <div>
+                            <div class="c-label">Email</div>
+                            <div class="c-val"><a href="mailto:enzo.pitre33@gmail.com">enzo.pitre33@gmail.com</a></div>
+                        </div>
+                    </div>
+                    <div class="c-row">
+                        <div class="c-ico">📍</div>
+                        <div>
+                            <div class="c-label">Localisation</div>
+                            <div class="c-val">Marcheprime (33) · Travail à distance dans toute la France</div>
+                        </div>
+                    </div>
+                    <div class="c-row">
+                        <div class="c-ico">🕒</div>
+                        <div>
+                            <div class="c-label">Disponible</div>
+                            <div class="c-val">Lun – Sam · 9 h – 19 h</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <form class="contact-form reveal" id="contactForm">
+                <div class="form-row">
+                    <div class="fg">
+                        <label for="prenom">Prénom</label>
+                        <input type="text" id="prenom" placeholder="Jean-Paul" required>
+                    </div>
+                    <div class="fg">
+                        <label for="nom">Nom</label>
+                        <input type="text" id="nom" placeholder="Martin" required>
+                    </div>
+                </div>
+                <div class="fg">
+                    <label for="telephone">Téléphone</label>
+                    <input type="tel" id="telephone" placeholder="06 XX XX XX XX" required>
+                </div>
+                <div class="fg">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" placeholder="jean@exemple.fr">
+                </div>
+                <div class="fg">
+                    <label for="secteur">Votre secteur d'activité</label>
+                    <select id="secteur">
+                        <option value="">Choisir…</option>
+                        <option>Restauration</option>
+                        <option>Artisanat & BTP</option>
+                        <option>Santé & Médecine</option>
+                        <option>Immobilier</option>
+                        <option>Beauté & Bien-être</option>
+                        <option>Sport & Fitness</option>
+                        <option>Juridique & Finance</option>
+                        <option>Commerce local</option>
+                        <option>Autre</option>
+                    </select>
+                </div>
+                <div class="fg">
+                    <label for="message">Votre projet en quelques mots</label>
+                    <textarea id="message" placeholder="Je cherche à créer un site pour mon activité de… je voudrais pouvoir y afficher…" rows="4"></textarea>
+                </div>
+                <button type="submit" class="form-submit">Envoyer →</button>
+            </form>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <div class="inner">
+        <div class="footer-name">Enzo Pitre — Création de sites web</div>
+        <div class="footer-links">
+            <a href="#">Mentions légales</a>
+            <a href="mailto:enzo.pitre33@gmail.com">enzo.pitre33@gmail.com</a>
+            <a href="tel:0637339420">06 37 33 94 20</a>
+        </div>
+    </div>
+</footer>
+
+<script>
+    // Nav scroll
+    const nav = document.getElementById('nav');
+    window.addEventListener('scroll', () => {
+        nav.classList.toggle('scrolled', window.scrollY > 50);
+    });
+
+    // Mobile menu — toggle nav-links visibility
+    document.getElementById('hamburger').addEventListener('click', () => {
+        const links = document.querySelector('.nav-links');
+        const isOpen = links.style.display === 'flex';
+        links.style.cssText = isOpen
+            ? ''
+            : 'display:flex;flex-direction:column;gap:18px;position:fixed;top:0;left:0;right:0;bottom:0;background:var(--bg);z-index:200;padding:100px 32px 40px;';
+        document.querySelector('.nav-cta').style.display = isOpen ? '' : 'none';
+    });
+    document.querySelectorAll('.nav-links a').forEach(a =>
+        a.addEventListener('click', () => {
+            document.querySelector('.nav-links').style.cssText = '';
+            document.querySelector('.nav-cta').style.display = '';
+        })
+    );
+
+    // Reveal on scroll
+    const io = new IntersectionObserver((entries) => {
+        entries.forEach((e, i) => {
+            if (e.isIntersecting) {
+                e.target.classList.add('in');
+                io.unobserve(e.target);
+            }
+        });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+    document.querySelectorAll('.domains-grid .reveal, .avantages-grid .reveal, .avis-grid .reveal').forEach((el, i) => {
+        el.style.transitionDelay = `${i * 60}ms`;
+    });
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+    // Form
+    document.getElementById('contactForm').addEventListener('submit', e => {
+        e.preventDefault();
+        const btn = e.target.querySelector('.form-submit');
+        btn.textContent = '✓ Message envoyé — je vous réponds aujourd\'hui';
+        btn.style.background = '#2d6a3f';
+        btn.disabled = true;
+    });
+</script>
+</body>
+</html>

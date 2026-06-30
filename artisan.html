@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chabert Plomberie & Chauffage — Grenoble & Isère</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --navy: #1a3a5c;
+            --navy2: #122a44;
+            --orange: #f97316;
+            --orange2: #ea6a08;
+            --text: #1e293b;
+            --text-dim: #64748b;
+            --text-muted: #94a3b8;
+            --bg: #f8fafc;
+            --bg2: #f1f5f9;
+            --white: #ffffff;
+            --border: #e2e8f0;
+        }
+
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text); overflow-x: hidden; }
+        .container { max-width: 1140px; margin: 0 auto; padding: 0 28px; }
+
+        /* DEMO BAR */
+        .demo-bar {
+            background: rgba(79,121,249,0.08); border-bottom: 1px solid rgba(79,121,249,0.2);
+            padding: 8px 28px; display: flex; align-items: center; justify-content: space-between;
+            font-size: 12px; color: #4f79f9; font-family: 'Inter', sans-serif;
+        }
+        .demo-bar a { color: #4f79f9; text-decoration: none; font-weight: 600; }
+
+        /* URGENCE BANNER */
+        .urgence-banner {
+            background: var(--orange); color: white;
+            padding: 10px 28px; text-align: center;
+            font-size: 14px; font-weight: 600;
+        }
+        .urgence-banner a { color: white; font-weight: 800; font-size: 16px; }
+
+        /* NAV */
+        nav {
+            background: var(--navy2);
+            position: sticky; top: 0; z-index: 100;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.15);
+        }
+        nav .inner {
+            max-width: 1140px; margin: 0 auto; padding: 0 28px;
+            display: flex; align-items: center; justify-content: space-between;
+            height: 64px;
+        }
+        .nav-logo { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+        .nav-logo-icon {
+            width: 40px; height: 40px; background: var(--orange);
+            border-radius: 8px; display: flex; align-items: center; justify-content: center;
+            font-size: 20px;
+        }
+        .nav-logo-text { display: flex; flex-direction: column; }
+        .nav-logo-name { font-size: 15px; font-weight: 800; color: white; line-height: 1.1; }
+        .nav-logo-sub { font-size: 11px; color: rgba(255,255,255,0.55); font-weight: 400; }
+        .nav-links { display: flex; gap: 28px; list-style: none; }
+        .nav-links a { text-decoration: none; color: rgba(255,255,255,0.75); font-size: 13px; font-weight: 500; transition: color 0.2s; }
+        .nav-links a:hover { color: white; }
+        .nav-cta {
+            background: var(--orange); color: white; text-decoration: none;
+            padding: 10px 20px; border-radius: 6px; font-size: 13px; font-weight: 700;
+            transition: background 0.2s;
+        }
+        .nav-cta:hover { background: var(--orange2); }
+
+        /* HERO */
+        .hero {
+            background: linear-gradient(135deg, var(--navy2) 0%, var(--navy) 100%);
+            padding: 80px 0 90px; position: relative; overflow: hidden;
+        }
+        .hero::after {
+            content: ''; position: absolute; right: -5%;
+            top: -20%; width: 50%; height: 140%;
+            background: url("data:image/svg+xml,%3Csvg width='400' height='600' viewBox='0 0 400 600' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='300' cy='200' r='200' fill='rgba(249,115,22,0.04)'/%3E%3Ccircle cx='200' cy='400' r='150' fill='rgba(249,115,22,0.03)'/%3E%3C/svg%3E") no-repeat center;
+            pointer-events: none;
+        }
+        .hero .container { position: relative; z-index: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+        .hero-tag {
+            display: inline-flex; align-items: center; gap: 8px;
+            background: rgba(249,115,22,0.15); border: 1px solid rgba(249,115,22,0.3);
+            color: #fdba74; padding: 5px 14px;
+            border-radius: 4px; font-size: 12px; font-weight: 600;
+            letter-spacing: 0.05em; margin-bottom: 20px;
+        }
+        .hero h1 {
+            font-size: clamp(34px, 4.5vw, 56px); font-weight: 800;
+            color: white; line-height: 1.12; margin-bottom: 18px;
+        }
+        .hero h1 span { color: var(--orange); }
+        .hero-desc { font-size: 16px; color: rgba(255,255,255,0.68); line-height: 1.7; margin-bottom: 36px; }
+        .hero-btns { display: flex; gap: 12px; flex-wrap: wrap; }
+        .btn-orange {
+            display: inline-flex; align-items: center; gap: 8px;
+            background: var(--orange); color: white;
+            text-decoration: none; padding: 14px 26px;
+            border-radius: 6px; font-size: 14px; font-weight: 700;
+            transition: background 0.2s;
+        }
+        .btn-orange:hover { background: var(--orange2); }
+        .btn-white-outline {
+            display: inline-flex; align-items: center; gap: 8px;
+            border: 2px solid rgba(255,255,255,0.3); color: white;
+            text-decoration: none; padding: 12px 24px;
+            border-radius: 6px; font-size: 14px; font-weight: 600;
+            transition: all 0.2s;
+        }
+        .btn-white-outline:hover { border-color: rgba(255,255,255,0.6); background: rgba(255,255,255,0.07); }
+        .hero-stats { display: flex; gap: 28px; margin-top: 40px; }
+        .h-stat { display: flex; flex-direction: column; gap: 2px; }
+        .h-stat strong { font-size: 26px; font-weight: 800; color: var(--orange); }
+        .h-stat span { font-size: 12px; color: rgba(255,255,255,0.5); }
+        .hero-card-side { display: flex; flex-direction: column; gap: 14px; }
+        .hero-card {
+            background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 10px; padding: 20px; display: flex; align-items: center; gap: 16px;
+        }
+        .hero-card-ico {
+            width: 48px; height: 48px; background: var(--orange);
+            border-radius: 8px; display: flex; align-items: center; justify-content: center;
+            font-size: 22px; flex-shrink: 0;
+        }
+        .hero-card-label { font-size: 11px; color: rgba(255,255,255,0.5); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 3px; }
+        .hero-card-value { font-size: 16px; font-weight: 700; color: white; }
+
+        /* SECTIONS SHARED */
+        section { padding: 88px 0; }
+        .section-tag { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.18em; color: var(--orange); margin-bottom: 10px; display: block; }
+        .section-title { font-size: clamp(26px, 3.5vw, 40px); font-weight: 800; line-height: 1.15; margin-bottom: 14px; color: var(--text); }
+        .section-desc { font-size: 15px; color: var(--text-dim); line-height: 1.72; }
+
+        /* SERVICES */
+        #services { background: var(--white); }
+        .services-intro { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; margin-bottom: 60px; }
+        .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+        .service-card {
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 10px; padding: 26px 22px;
+            transition: all 0.25s;
+        }
+        .service-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 32px rgba(0,0,0,0.08);
+            border-color: var(--orange);
+        }
+        .service-ico { font-size: 32px; margin-bottom: 14px; }
+        .service-title { font-size: 16px; font-weight: 700; margin-bottom: 9px; }
+        .service-desc { font-size: 13px; color: var(--text-dim); line-height: 1.65; }
+        .service-link { display: inline-block; margin-top: 12px; font-size: 12px; font-weight: 600; color: var(--orange); text-decoration: none; }
+
+        /* GARANTIES */
+        #garanties { background: var(--navy); }
+        #garanties .section-title { color: white; }
+        #garanties .section-desc { color: rgba(255,255,255,0.6); }
+        .garanties-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-top: 48px; }
+        .garantie {
+            background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 10px; padding: 24px 20px; text-align: center;
+        }
+        .garantie-ico { font-size: 36px; margin-bottom: 14px; }
+        .garantie-title { font-size: 15px; font-weight: 700; color: white; margin-bottom: 8px; }
+        .garantie-desc { font-size: 12px; color: rgba(255,255,255,0.55); line-height: 1.6; }
+
+        /* PROCESS */
+        #processus { background: var(--bg2); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+        .process-list { display: flex; flex-direction: column; gap: 0; margin-top: 48px; max-width: 780px; }
+        .process-item {
+            display: flex; gap: 24px; padding: 28px 0;
+            border-bottom: 1px solid var(--border);
+        }
+        .process-num {
+            width: 44px; height: 44px; background: var(--orange);
+            border-radius: 50%; display: flex; align-items: center; justify-content: center;
+            font-size: 16px; font-weight: 800; color: white; flex-shrink: 0;
+        }
+        .process-info h4 { font-size: 16px; font-weight: 700; margin-bottom: 6px; }
+        .process-info p { font-size: 13px; color: var(--text-dim); line-height: 1.65; }
+
+        /* TEMOIGNAGES */
+        #avis { background: var(--white); }
+        .avis-header { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; margin-bottom: 48px; }
+        .note-globale { display: flex; align-items: center; gap: 20px; }
+        .note-num { font-size: 72px; font-weight: 800; color: var(--orange); line-height: 1; }
+        .note-stars { font-size: 22px; color: #fbbf24; margin-bottom: 4px; }
+        .note-sub { font-size: 13px; color: var(--text-muted); }
+        .avis-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+        .avis-card {
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 10px; padding: 22px;
+        }
+        .avis-stars { color: #fbbf24; font-size: 13px; margin-bottom: 10px; }
+        .avis-text { font-size: 13px; color: var(--text-dim); line-height: 1.7; margin-bottom: 16px; }
+        .avis-author { display: flex; align-items: center; gap: 10px; }
+        .avis-avatar {
+            width: 36px; height: 36px; border-radius: 50%;
+            background: var(--navy); color: white;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 12px; font-weight: 700; flex-shrink: 0;
+        }
+        .avis-name { font-size: 13px; font-weight: 600; }
+        .avis-role { font-size: 11px; color: var(--text-muted); }
+
+        /* ZONE */
+        #zone { background: var(--bg2); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+        .zone-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: start; margin-top: 48px; }
+        .zone-map {
+            height: 300px; background: linear-gradient(135deg, #dbeafe, #bfdbfe);
+            border-radius: 10px; border: 1px solid var(--border);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 48px; color: var(--navy);
+        }
+        .zones-list { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+        .zone-tag {
+            background: white; border: 1px solid var(--border);
+            padding: 8px 14px; border-radius: 6px;
+            font-size: 13px; font-weight: 500; color: var(--text);
+            display: flex; align-items: center; gap: 6px;
+        }
+        .zone-tag::before { content: '📍'; font-size: 11px; }
+
+        /* CONTACT */
+        #contact { background: var(--white); }
+        .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; margin-top: 48px; }
+        .contact-info-card {
+            background: var(--navy); border-radius: 12px;
+            padding: 36px 32px; color: white;
+        }
+        .contact-info-card h3 { font-size: 20px; font-weight: 700; margin-bottom: 24px; }
+        .cinfo { display: flex; align-items: flex-start; gap: 14px; margin-bottom: 20px; }
+        .cinfo-ico {
+            width: 40px; height: 40px; background: rgba(249,115,22,0.2);
+            border-radius: 8px; display: flex; align-items: center; justify-content: center;
+            font-size: 18px; flex-shrink: 0; margin-top: 2px;
+        }
+        .cinfo-label { font-size: 11px; color: rgba(255,255,255,0.5); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 3px; }
+        .cinfo-value { font-size: 15px; font-weight: 600; }
+        .devis-form { display: flex; flex-direction: column; gap: 14px; }
+        .devis-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+        .devis-group { display: flex; flex-direction: column; gap: 5px; }
+        .devis-group label { font-size: 12px; font-weight: 600; color: var(--text-dim); }
+        .devis-group input, .devis-group select, .devis-group textarea {
+            border: 1.5px solid var(--border); border-radius: 7px;
+            padding: 11px 14px; font-size: 14px; font-family: inherit;
+            color: var(--text); background: var(--bg); outline: none;
+            transition: border-color 0.2s;
+        }
+        .devis-group input:focus, .devis-group select:focus, .devis-group textarea:focus { border-color: var(--orange); }
+        .devis-group select option { background: white; }
+        .devis-group textarea { resize: vertical; min-height: 100px; }
+        .devis-submit {
+            background: var(--orange); color: white; border: none;
+            padding: 14px 28px; border-radius: 7px;
+            font-size: 14px; font-weight: 700; cursor: pointer;
+            transition: background 0.2s; font-family: inherit;
+        }
+        .devis-submit:hover { background: var(--orange2); }
+
+        /* FOOTER */
+        footer { background: var(--navy2); padding: 48px 0 28px; color: white; }
+        .footer-inner { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 48px; margin-bottom: 40px; }
+        .footer-logo { font-size: 18px; font-weight: 800; margin-bottom: 12px; }
+        .footer-logo span { color: var(--orange); }
+        .footer-tagline { font-size: 13px; color: rgba(255,255,255,0.5); line-height: 1.7; }
+        .footer-col-title { font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(255,255,255,0.4); margin-bottom: 16px; }
+        .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 9px; }
+        .footer-col a { font-size: 13px; color: rgba(255,255,255,0.65); text-decoration: none; transition: color 0.2s; }
+        .footer-col a:hover { color: var(--orange); }
+        .footer-bottom { border-top: 1px solid rgba(255,255,255,0.1); padding-top: 24px; display: flex; justify-content: space-between; font-size: 12px; color: rgba(255,255,255,0.35); }
+
+        /* RESPONSIVE */
+        @media (max-width: 900px) {
+            .hero .container, .services-intro, .zone-grid, .contact-grid, .footer-inner { grid-template-columns: 1fr; gap: 36px; }
+            .garanties-grid { grid-template-columns: repeat(2, 1fr); }
+            .avis-grid { grid-template-columns: 1fr 1fr; }
+            .avis-header { grid-template-columns: 1fr; }
+            .nav-links, .nav-cta { display: none; }
+        }
+        @media (max-width: 600px) {
+            .services-grid { grid-template-columns: 1fr; }
+            .garanties-grid, .avis-grid { grid-template-columns: 1fr; }
+            .zones-list { grid-template-columns: 1fr; }
+            .devis-row { grid-template-columns: 1fr; }
+            footer .footer-bottom { flex-direction: column; gap: 8px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="demo-bar">
+    <span>✦ Site exemple — Secteur Artisanat & BTP</span>
+    <a href="index.html">← Retour au portfolio</a>
+</div>
+
+<div class="urgence-banner">
+    🚨 Urgence plomberie 24h/24 — Appelez le <a href="tel:0476000000">04 76 XX XX XX</a>
+</div>
+
+<nav>
+    <div class="inner">
+        <a href="#" class="nav-logo">
+            <div class="nav-logo-icon">🔧</div>
+            <div class="nav-logo-text">
+                <span class="nav-logo-name">Chabert Plomberie</span>
+                <span class="nav-logo-sub">& Chauffage · Grenoble</span>
+            </div>
+        </a>
+        <ul class="nav-links">
+            <li><a href="#services">Services</a></li>
+            <li><a href="#garanties">Garanties</a></li>
+            <li><a href="#avis">Avis clients</a></li>
+            <li><a href="#zone">Zone d'intervention</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+        <a href="#contact" class="nav-cta">Devis gratuit</a>
+    </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+    <div class="container">
+        <div class="hero-left">
+            <div class="hero-tag">✓ Artisan RGE certifié · Grenoble & Isère</div>
+            <h1>Plomberie & Chauffage<br><span>à portée de main</span></h1>
+            <p class="hero-desc">Fuite d'eau, panne de chaudière, installation de salle de bains — Jean-Marc Chabert et son équipe interviennent rapidement sur Grenoble et tout le département de l'Isère.</p>
+            <div class="hero-btns">
+                <a href="#contact" class="btn-orange">Demander un devis gratuit</a>
+                <a href="tel:0476000000" class="btn-white-outline">📞 Appeler maintenant</a>
+            </div>
+            <div class="hero-stats">
+                <div class="h-stat"><strong>18</strong><span>ans d'expérience</span></div>
+                <div class="h-stat"><strong>+1 200</strong><span>chantiers réalisés</span></div>
+                <div class="h-stat"><strong>4.9 ★</strong><span>Note Google</span></div>
+            </div>
+        </div>
+        <div class="hero-card-side">
+            <div class="hero-card">
+                <div class="hero-card-ico">⚡</div>
+                <div>
+                    <div class="hero-card-label">Intervention d'urgence</div>
+                    <div class="hero-card-value">Sous 2 h en semaine</div>
+                </div>
+            </div>
+            <div class="hero-card">
+                <div class="hero-card-ico">🏆</div>
+                <div>
+                    <div class="hero-card-label">Certifications</div>
+                    <div class="hero-card-value">RGE · Qualibat · PG Pro</div>
+                </div>
+            </div>
+            <div class="hero-card">
+                <div class="hero-card-ico">💰</div>
+                <div>
+                    <div class="hero-card-label">Financement</div>
+                    <div class="hero-card-value">Paiement en 3× sans frais</div>
+                </div>
+            </div>
+            <div class="hero-card">
+                <div class="hero-card-ico">📋</div>
+                <div>
+                    <div class="hero-card-label">Devis</div>
+                    <div class="hero-card-value">Gratuit & sans engagement</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+    <div class="container">
+        <div class="services-intro">
+            <div>
+                <span class="section-tag">Nos prestations</span>
+                <h2 class="section-title">Tout ce dont vous avez besoin,<br>un seul artisan de confiance</h2>
+                <p class="section-desc">Plomberie courante, chauffage, sanitaire, installation ou dépannage — notre équipe de 4 techniciens qualifiés couvre l'ensemble de vos besoins.</p>
+            </div>
+            <div style="background: linear-gradient(135deg, var(--bg2), white); border-radius: 12px; padding: 28px; border: 1px solid var(--border);">
+                <div style="font-size: 13px; font-weight: 700; color: var(--navy); margin-bottom: 16px;">Nos horaires</div>
+                <div style="display: flex; flex-direction: column; gap: 8px; font-size: 13px;">
+                    <div style="display:flex; justify-content:space-between; padding-bottom: 8px; border-bottom: 1px solid var(--border);"><span style="color:var(--text-dim)">Lun – Ven</span><span style="font-weight:600">7h30 – 18h</span></div>
+                    <div style="display:flex; justify-content:space-between; padding-bottom: 8px; border-bottom: 1px solid var(--border);"><span style="color:var(--text-dim)">Samedi</span><span style="font-weight:600">8h – 12h</span></div>
+                    <div style="display:flex; justify-content:space-between;"><span style="color:var(--text-dim)">Urgences 24h/24</span><span style="font-weight:700; color: var(--orange)">04 76 XX XX XX</span></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="service-ico">🚿</div>
+                <div class="service-title">Plomberie & Sanitaire</div>
+                <p class="service-desc">Fuite d'eau, remplacement de robinetterie, débouchage, installation et rénovation de salle de bains et WC.</p>
+                <a href="#contact" class="service-link">Demander un devis →</a>
+            </div>
+            <div class="service-card">
+                <div class="service-ico">🔥</div>
+                <div class="service-title">Chauffage & Chaudière</div>
+                <p class="service-desc">Entretien, réparation et remplacement de chaudières gaz, fioul ou biomasse. Maintenance annuelle obligatoire incluse.</p>
+                <a href="#contact" class="service-link">Demander un devis →</a>
+            </div>
+            <div class="service-card">
+                <div class="service-ico">🌡️</div>
+                <div class="service-title">Pompe à chaleur</div>
+                <p class="service-desc">Installation de PAC air/eau et air/air. Accès aux aides MaPrimeRénov' et CEE. Devis avec simulation d'économies incluse.</p>
+                <a href="#contact" class="service-link">Demander un devis →</a>
+            </div>
+            <div class="service-card">
+                <div class="service-ico">💧</div>
+                <div class="service-title">Adoucisseur d'eau</div>
+                <p class="service-desc">Diagnostic de la dureté de votre eau, fourniture et installation d'adoucisseurs adaptés, maintenance périodique.</p>
+                <a href="#contact" class="service-link">Demander un devis →</a>
+            </div>
+            <div class="service-card">
+                <div class="service-ico">☀️</div>
+                <div class="service-title">Chauffe-eau solaire</div>
+                <p class="service-desc">Installation de chauffe-eau thermodynamiques et solaires. Réduction de 60 à 70 % de votre facture d'eau chaude.</p>
+                <a href="#contact" class="service-link">Demander un devis →</a>
+            </div>
+            <div class="service-card">
+                <div class="service-ico">🏠</div>
+                <div class="service-title">Rénovation complète</div>
+                <p class="service-desc">Prise en charge de la plomberie et du chauffage pour vos projets de rénovation, en lien avec vos autres corps de métier.</p>
+                <a href="#contact" class="service-link">Demander un devis →</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- GARANTIES -->
+<section id="garanties">
+    <div class="container">
+        <span class="section-tag" style="color: #fdba74;">Nos engagements</span>
+        <h2 class="section-title">Pourquoi nous faire confiance</h2>
+        <div class="garanties-grid">
+            <div class="garantie">
+                <div class="garantie-ico">⚡</div>
+                <div class="garantie-title">Intervention rapide</div>
+                <p class="garantie-desc">Sous 2 heures en semaine pour les urgences sur Grenoble et le bassin grenoblois.</p>
+            </div>
+            <div class="garantie">
+                <div class="garantie-ico">💰</div>
+                <div class="garantie-title">Devis transparent</div>
+                <p class="garantie-desc">Prix ferme et définitif avant toute intervention. Aucune mauvaise surprise à la facturation.</p>
+            </div>
+            <div class="garantie">
+                <div class="garantie-ico">🔒</div>
+                <div class="garantie-title">Garantie 10 ans</div>
+                <p class="garantie-desc">Toutes nos installations sont couvertes par la garantie décennale. Votre investissement est protégé.</p>
+            </div>
+            <div class="garantie">
+                <div class="garantie-ico">🏆</div>
+                <div class="garantie-title">Artisan certifié RGE</div>
+                <p class="garantie-desc">Certification RGE indispensable pour accéder aux aides d'État sur vos travaux d'économie d'énergie.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- PROCESS -->
+<section id="processus">
+    <div class="container">
+        <span class="section-tag">Comment ça se passe</span>
+        <h2 class="section-title">Du premier appel à la fin du chantier</h2>
+        <div class="process-list">
+            <div class="process-item">
+                <div class="process-num">1</div>
+                <div class="process-info">
+                    <h4>Vous nous contactez</h4>
+                    <p>Par téléphone, email ou via le formulaire ci-dessous. Nous vous rappelons dans l'heure pendant les heures ouvrées pour comprendre votre besoin.</p>
+                </div>
+            </div>
+            <div class="process-item">
+                <div class="process-num">2</div>
+                <div class="process-info">
+                    <h4>Visite & devis gratuit</h4>
+                    <p>Un technicien se déplace pour évaluer les travaux. Vous recevez un devis détaillé, sans surprise ni frais cachés, sous 24 h.</p>
+                </div>
+            </div>
+            <div class="process-item">
+                <div class="process-num">3</div>
+                <div class="process-info">
+                    <h4>Planification du chantier</h4>
+                    <p>Vous choisissez le créneau qui vous convient. Nous respectons les horaires convenus et protégeons votre intérieur pendant les travaux.</p>
+                </div>
+            </div>
+            <div class="process-item">
+                <div class="process-num">4</div>
+                <div class="process-info">
+                    <h4>Réalisation & réception</h4>
+                    <p>Les travaux sont réalisés dans les règles de l'art. À la fin, nous faisons une visite de réception ensemble et vous remettons tous les documents (garantie, certificats).</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- AVIS -->
+<section id="avis">
+    <div class="container">
+        <div class="avis-header">
+            <div>
+                <span class="section-tag">Avis clients</span>
+                <h2 class="section-title">+1 200 clients satisfaits<br>en 18 ans</h2>
+                <p class="section-desc">Retrouvez tous nos avis sur Google My Business, vérifiables et non modifiables.</p>
+            </div>
+            <div class="note-globale">
+                <div class="note-num">4.9</div>
+                <div>
+                    <div class="note-stars">★★★★★</div>
+                    <div style="font-size:13px; font-weight:600; margin-bottom:3px;">Excellent</div>
+                    <div class="note-sub">Basé sur 218 avis Google</div>
+                </div>
+            </div>
+        </div>
+        <div class="avis-grid">
+            <div class="avis-card">
+                <div class="avis-stars">★★★★★</div>
+                <p class="avis-text">« Intervention en urgence un vendredi soir pour une fuite importante. Jean-Marc est arrivé en moins d'une heure, très professionnel et propre. Le problème a été résolu rapidement. Je recommande vivement. »</p>
+                <div class="avis-author">
+                    <div class="avis-avatar">MC</div>
+                    <div>
+                        <div class="avis-name">Marie-Claire B.</div>
+                        <div class="avis-role">Grenoble · Dépannage urgence</div>
+                    </div>
+                </div>
+            </div>
+            <div class="avis-card">
+                <div class="avis-stars">★★★★★</div>
+                <p class="avis-text">« Remplacement de notre vieille chaudière par une pompe à chaleur. Devis clair, travaux dans les délais, aide à la constitution du dossier MaPrimeRénov'. On a économisé 40 % sur notre facture de chauffage. »</p>
+                <div class="avis-author">
+                    <div class="avis-avatar">PT</div>
+                    <div>
+                        <div class="avis-name">Pierre & Thérèse V.</div>
+                        <div class="avis-role">Saint-Martin-d'Hères · PAC</div>
+                    </div>
+                </div>
+            </div>
+            <div class="avis-card">
+                <div class="avis-stars">★★★★★</div>
+                <p class="avis-text">« Rénovation complète de la salle de bains. Excellent travail, respect des délais et du budget. L'équipe était discrète et a bien protégé le reste de l'appartement. Résultat impeccable. »</p>
+                <div class="avis-author">
+                    <div class="avis-avatar">SL</div>
+                    <div>
+                        <div class="avis-name">Sandrine L.</div>
+                        <div class="avis-role">Meylan · Rénovation salle de bains</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ZONE -->
+<section id="zone">
+    <div class="container">
+        <span class="section-tag">Zone d'intervention</span>
+        <h2 class="section-title">Grenoble et tout le département</h2>
+        <p class="section-desc">Nous intervenons dans un rayon de 40 km autour de Grenoble. Voici les principales communes couvertes.</p>
+        <div class="zone-grid">
+            <div class="zone-map">🗺️</div>
+            <div>
+                <div style="font-size:14px; font-weight:700; margin-bottom: 16px; color: var(--text);">Communes desservies</div>
+                <div class="zones-list">
+                    <div class="zone-tag">Grenoble</div>
+                    <div class="zone-tag">Saint-Martin-d'Hères</div>
+                    <div class="zone-tag">Échirolles</div>
+                    <div class="zone-tag">Meylan</div>
+                    <div class="zone-tag">Gières</div>
+                    <div class="zone-tag">Crolles</div>
+                    <div class="zone-tag">Voiron</div>
+                    <div class="zone-tag">Pont-de-Claix</div>
+                    <div class="zone-tag">Vizille</div>
+                    <div class="zone-tag">Villard-de-Lans</div>
+                </div>
+                <p style="font-size: 13px; color: var(--text-muted); margin-top: 16px;">Une commune non listée ? Contactez-nous, nous étudions chaque demande.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+    <div class="container">
+        <span class="section-tag">Contact & Devis</span>
+        <h2 class="section-title">Obtenez votre devis gratuit</h2>
+        <div class="contact-grid">
+            <div class="contact-info-card">
+                <h3>Chabert Plomberie & Chauffage</h3>
+                <div class="cinfo">
+                    <div class="cinfo-ico">📞</div>
+                    <div>
+                        <div class="cinfo-label">Téléphone</div>
+                        <div class="cinfo-value">04 76 XX XX XX</div>
+                    </div>
+                </div>
+                <div class="cinfo">
+                    <div class="cinfo-ico">🚨</div>
+                    <div>
+                        <div class="cinfo-label">Urgences 24h/24</div>
+                        <div class="cinfo-value">06 XX XX XX XX</div>
+                    </div>
+                </div>
+                <div class="cinfo">
+                    <div class="cinfo-ico">📧</div>
+                    <div>
+                        <div class="cinfo-label">Email</div>
+                        <div class="cinfo-value">contact@chabert-plomberie.fr</div>
+                    </div>
+                </div>
+                <div class="cinfo">
+                    <div class="cinfo-ico">📍</div>
+                    <div>
+                        <div class="cinfo-label">Adresse</div>
+                        <div class="cinfo-value">12 avenue Marcellin-Berthelot<br>38100 Grenoble</div>
+                    </div>
+                </div>
+                <div style="margin-top: 28px; padding: 16px; background: rgba(249,115,22,0.15); border-radius: 8px; font-size: 13px; color: rgba(255,255,255,0.85);">
+                    🏆 Artisan certifié RGE — Éligible MaPrimeRénov', CEE et Éco-PTZ
+                </div>
+            </div>
+            <form class="devis-form" id="devisForm">
+                <div class="devis-row">
+                    <div class="devis-group">
+                        <label>Prénom</label>
+                        <input type="text" placeholder="Prénom" required>
+                    </div>
+                    <div class="devis-group">
+                        <label>Nom</label>
+                        <input type="text" placeholder="Nom" required>
+                    </div>
+                </div>
+                <div class="devis-group">
+                    <label>Téléphone</label>
+                    <input type="tel" placeholder="06 XX XX XX XX" required>
+                </div>
+                <div class="devis-group">
+                    <label>Email</label>
+                    <input type="email" placeholder="votre@email.fr">
+                </div>
+                <div class="devis-group">
+                    <label>Type de prestation</label>
+                    <select>
+                        <option>Dépannage / urgence</option>
+                        <option>Plomberie courante</option>
+                        <option>Remplacement chaudière</option>
+                        <option>Installation pompe à chaleur</option>
+                        <option>Rénovation salle de bains</option>
+                        <option>Autre</option>
+                    </select>
+                </div>
+                <div class="devis-group">
+                    <label>Description de votre besoin</label>
+                    <textarea placeholder="Décrivez votre problème ou projet en quelques mots…" rows="4"></textarea>
+                </div>
+                <button type="submit" class="devis-submit">Envoyer ma demande de devis →</button>
+            </form>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <div class="container">
+        <div class="footer-inner">
+            <div>
+                <div class="footer-logo">Chabert <span>Plomberie</span></div>
+                <p class="footer-tagline">Artisan plombier-chauffagiste à Grenoble depuis 2006. Certifié RGE, Qualibat et PG Pro. Intervention dans tout le département de l'Isère.</p>
+            </div>
+            <div class="footer-col">
+                <div class="footer-col-title">Services</div>
+                <ul>
+                    <li><a href="#">Plomberie & Sanitaire</a></li>
+                    <li><a href="#">Chauffage & Chaudière</a></li>
+                    <li><a href="#">Pompe à chaleur</a></li>
+                    <li><a href="#">Rénovation salle de bains</a></li>
+                    <li><a href="#">Urgences 24h/24</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <div class="footer-col-title">Informations</div>
+                <ul>
+                    <li><a href="#">Grenoble & Isère</a></li>
+                    <li><a href="#">04 76 XX XX XX</a></li>
+                    <li><a href="#">Aides & Subventions</a></li>
+                    <li><a href="#">Mentions légales</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span>© 2024 Chabert Plomberie & Chauffage — SIRET 123 456 789 00012</span>
+            <span>Site réalisé par WebVitrine</span>
+        </div>
+    </div>
+</footer>
+
+<script>
+    document.getElementById('devisForm').addEventListener('submit', e => {
+        e.preventDefault();
+        const btn = e.target.querySelector('.devis-submit');
+        btn.textContent = '✓ Demande envoyée — nous vous rappelons dans l\'heure';
+        btn.style.background = '#16a34a';
+        btn.disabled = true;
+    });
+</script>
+</body>
+</html>
